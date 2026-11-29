@@ -1,0 +1,383 @@
+﻿
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\productos\pom.xml ---
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.1.2</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>com.duoc</groupId>
+	<artifactId>productos</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name/>
+	<description/>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+	<properties>
+		<java.version>21</java.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webflux</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webflux-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>default-compile</id>
+						<phase>compile</phase>
+						<goals>
+							<goal>compile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+					<execution>
+						<id>default-testCompile</id>
+						<phase>test-compile</phase>
+						<goals>
+							<goal>testCompile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\productos\solicitudes.rest ---
+
+POST http://127.0.0.1:8080/productos HTTP/1.1
+Content-Type: application/json
+
+{
+    "nombreProducto": "Producto 1"
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\productos\src\main\java\com\duoc\productos\ProductosApplication.java ---
+
+package com.duoc.productos;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class ProductosApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(ProductosApplication.class, args);
+	}
+
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\productos\src\main\java\com\duoc\productos\controller\ProductosController.java ---
+
+package com.duoc.productos.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.duoc.productos.models.entities.Productos;
+import com.duoc.productos.models.request.ActualizarProducto;
+import com.duoc.productos.models.request.AgregarProducto;
+import com.duoc.productos.services.ProductosService;
+
+@RequestMapping("/productos")
+@RestController
+public class ProductosController {
+
+    @Autowired
+    private ProductosService productosService;
+
+    @GetMapping("")
+    public List<Productos> obtenerTodosLosProductos() {
+        return productosService.obtenerTodosLosProductos();
+    }
+
+    @GetMapping("/{idProducto}")
+    public Productos obtenerProductoPorId(@PathVariable int idProducto) {
+        return productosService.obtenerProductoPorId(idProducto);
+    }
+
+    @PostMapping("")
+    public Productos agregarProducto(@RequestBody AgregarProducto nuevoProducto) {
+        return productosService.agregarProducto(nuevoProducto);
+    }
+
+    @PutMapping("")
+    public Productos actualizarProducto(@RequestBody ActualizarProducto nuevoProducto) {
+        return productosService.actualizarProducto(nuevoProducto);
+    }
+
+    @DeleteMapping("/{idProducto}")
+    public void eliminarProducto(@PathVariable int idProducto) {
+        productosService.eliminarProducto(idProducto);
+    }
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\productos\src\main\java\com\duoc\productos\models\dto\AuthResponse.java ---
+
+package com.duoc.productos.models.dto;
+
+public class AuthResponse {
+
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\productos\src\main\java\com\duoc\productos\models\entities\Productos.java ---
+
+package com.duoc.productos.models.entities;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.Data;
+
+@Entity
+@Data
+@Table(name = "productos")
+public class Productos {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int idProducto;
+
+    @Column(nullable = false)
+    private String nombre;
+
+    @Column(nullable = false)
+    private int precio;
+
+    @Column(nullable = false)
+    private String descripcion;
+
+    @Column(nullable = false)
+    private int stock;
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\productos\src\main\java\com\duoc\productos\models\request\ActualizarProducto.java ---
+
+package com.duoc.productos.models.request;
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class ActualizarProducto {
+
+    @NotBlank
+    private int idProducto;
+
+    @NotBlank
+    private String nombreProducto;
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\productos\src\main\java\com\duoc\productos\models\request\AgregarProducto.java ---
+
+package com.duoc.productos.models.request;
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class AgregarProducto {
+
+    @NotBlank
+    private String nombreProducto;
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\productos\src\main\java\com\duoc\productos\repositories\ProductosRepository.java ---
+
+package com.duoc.productos.repositories;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import com.duoc.productos.models.entities.Productos;
+
+@Repository
+public interface ProductosRepository extends JpaRepository<Productos, Integer> {
+
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\productos\src\main\java\com\duoc\productos\services\ProductosService.java ---
+
+package com.duoc.productos.services;
+
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+import com.duoc.productos.models.entities.Productos;
+import com.duoc.productos.models.request.ActualizarProducto;
+import com.duoc.productos.models.request.AgregarProducto;
+import com.duoc.productos.repositories.ProductosRepository;
+
+@Service
+public class ProductosService {
+
+    @Autowired
+    private ProductosRepository productosRepository;
+
+    // Obtener todos los productos
+    public List<Productos> obtenerTodosLosProductos() {
+        return productosRepository.findAll();
+    }
+
+    // Obtener producto por ID
+    public Productos obtenerProductoPorId(int idProducto) {
+        Productos producto = productosRepository.findById(idProducto).orElse(null);
+        if (producto == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado");
+        }
+        return producto;
+    }
+
+    // Agregar producto
+    public Productos agregarProducto(AgregarProducto nuevoProducto) {
+        Productos producto = new Productos();
+        producto.setNombre(nuevoProducto.getNombreProducto());
+        return productosRepository.save(producto);
+    }
+
+    // Actualizar producto
+    public Productos actualizarProducto(ActualizarProducto nuevoProducto) {
+        Productos productoExistente = productosRepository.findById(nuevoProducto.getIdProducto()).orElse(null);
+        if (productoExistente == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado");
+        }
+        productoExistente.setNombre(nuevoProducto.getNombreProducto());
+        return productosRepository.save(productoExistente);
+    }
+
+    // Eliminar producto
+    public String eliminarProducto(int idProducto) {
+        if (productosRepository.existsById(idProducto)) {
+            productosRepository.deleteById(idProducto);
+            return "Producto eliminado correctamente";
+        } else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado");
+        }
+    }
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\productos\src\main\resources\application.properties ---
+
+spring.application.name=productos
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\productos\src\test\java\com\duoc\productos\ProductosApplicationTests.java ---
+
+package com.duoc.productos;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class ProductosApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}

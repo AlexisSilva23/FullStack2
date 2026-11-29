@@ -16,44 +16,46 @@ public class ProductosService {
     @Autowired
     private ProductosRepository productosRepository;
 
-    // Obtener todos los productos
     public List<Productos> obtenerTodosLosProductos() {
         return productosRepository.findAll();
     }
 
-    // Obtener producto por ID
     public Productos obtenerProductoPorId(int idProducto) {
-        Productos producto = productosRepository.findById(idProducto).orElse(null);
-        if (producto == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado");
-        }
-        return producto;
+        return productosRepository.findById(idProducto)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado"));
     }
 
-    // Agregar producto
     public Productos agregarProducto(AgregarProducto nuevoProducto) {
         Productos producto = new Productos();
-        producto.setNombre(nuevoProducto.getNombreProducto());
+        producto.setNombre(nuevoProducto.getNombre());
+        producto.setPrecio(nuevoProducto.getPrecio());
+        producto.setDescripcion(nuevoProducto.getDescripcion());
+        producto.setStock(nuevoProducto.getStock());
         return productosRepository.save(producto);
     }
 
-    // Actualizar producto
     public Productos actualizarProducto(ActualizarProducto nuevoProducto) {
-        Productos productoExistente = productosRepository.findById(nuevoProducto.getIdProducto()).orElse(null);
-        if (productoExistente == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado");
-        }
-        productoExistente.setNombre(nuevoProducto.getNombreProducto());
+        Productos productoExistente = productosRepository.findById(nuevoProducto.getIdProducto())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado"));
+
+        productoExistente.setNombre(nuevoProducto.getNombre());
+        productoExistente.setPrecio(nuevoProducto.getPrecio());
+        productoExistente.setDescripcion(nuevoProducto.getDescripcion());
+        productoExistente.setStock(nuevoProducto.getStock());
+
         return productosRepository.save(productoExistente);
     }
 
-    // Eliminar producto
-    public String eliminarProducto(int idProducto) {
-        if (productosRepository.existsById(idProducto)) {
-            productosRepository.deleteById(idProducto);
-            return "Producto eliminado correctamente";
-        } else {
+    public void eliminarProducto(int idProducto) {
+        if (!productosRepository.existsById(idProducto)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado");
         }
+        productosRepository.deleteById(idProducto);
+    }
+
+    // NUEVO MÉTODO: Lógica de negocio extra para el Carrito y Pedidos
+    public boolean verificarStock(int idProducto, int cantidadRequerida) {
+        Productos producto = obtenerProductoPorId(idProducto);
+        return producto.getStock() >= cantidadRequerida;
     }
 }

@@ -3,20 +3,16 @@ package com.example.pedidos.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import com.example.pedidos.models.entities.Pedidos;
 import com.example.pedidos.models.request.ActualizarPedido;
 import com.example.pedidos.models.request.AgregarPedido;
 import com.example.pedidos.services.PedidosService;
 
+@CrossOrigin(origins = "*")
 @RequestMapping("/pedidos")
 @RestController
 public class PedidosController {
@@ -25,28 +21,35 @@ public class PedidosController {
     private PedidosService pedidosService;
 
     @GetMapping("")
-    public List<Pedidos> obtenerTodosLosPedidos() {
-        return pedidosService.obtenerTodosLosPedidos();
+    public ResponseEntity<List<Pedidos>> obtenerTodosLosPedidos() {
+        return ResponseEntity.ok(pedidosService.obtenerTodosLosPedidos());
+    }
+
+    // Endpoint para que un usuario vea sus propios pedidos
+    @GetMapping("/usuario/{idUsuario}")
+    public ResponseEntity<List<Pedidos>> obtenerPedidosPorUsuario(@PathVariable int idUsuario) {
+        return ResponseEntity.ok(pedidosService.obtenerPedidosPorUsuario(idUsuario));
     }
 
     @GetMapping("/{idPedido}")
-    public Pedidos obtenerPedidoPorId(@PathVariable int idPedido) {
-        return pedidosService.obtenerPedidoPorId(idPedido);
+    public ResponseEntity<Pedidos> obtenerPedidoPorId(@PathVariable int idPedido) {
+        return ResponseEntity.ok(pedidosService.obtenerPedidoPorId(idPedido));
     }
 
     @PostMapping("")
-    public Pedidos agregarPedidos(@RequestBody AgregarPedido nuevoPedido) {
-        return pedidosService.agregarPedido(nuevoPedido);
+    public ResponseEntity<Pedidos> crearPedido(@RequestBody AgregarPedido nuevoPedido) {
+        Pedidos pedidoCreado = pedidosService.crearPedidoDesdeCarrito(nuevoPedido);
+        return ResponseEntity.status(HttpStatus.CREATED).body(pedidoCreado);
     }
 
     @PutMapping("")
-    public Pedidos actualizarPedidos(@RequestBody ActualizarPedido nuevoPedido) {
-        return pedidosService.actualizarPedido(nuevoPedido);
+    public ResponseEntity<Pedidos> actualizarPedido(@RequestBody ActualizarPedido nuevoPedido) {
+        return ResponseEntity.ok(pedidosService.actualizarPedido(nuevoPedido));
     }
 
     @DeleteMapping("/{idPedido}")
-    public void eliminarPedido(@PathVariable int idPedido) {
+    public ResponseEntity<Void> eliminarPedido(@PathVariable int idPedido) {
         pedidosService.eliminarPedido(idPedido);
+        return ResponseEntity.noContent().build();
     }
-
 }

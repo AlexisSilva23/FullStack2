@@ -23,7 +23,7 @@ public class Usuario {
     @Column(nullable = false)
     private String apellido;
 
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String correo;
 
     @Column(nullable = false)
@@ -31,4 +31,7 @@ public class Usuario {
 
     @Column(nullable = false)
     private String rut;
+
+    @Column(nullable = false)
+    private String rol;
 }

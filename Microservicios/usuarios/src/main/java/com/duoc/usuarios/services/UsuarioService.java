@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -17,6 +18,9 @@ public class UsuarioService {
 
     @Autowired
     private UsuarioRepository usuarioRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     // Obtener todos los usuarios
     public List<Usuario> obtenerTodosLosUsuarios() {
@@ -38,8 +42,9 @@ public class UsuarioService {
         usuario.setNombre(nuevoUsuario.getNombre());
         usuario.setApellido(nuevoUsuario.getApellido());
         usuario.setCorreo(nuevoUsuario.getCorreo());
-        usuario.setContrasena(nuevoUsuario.getContrasena());
+        usuario.setContrasena(passwordEncoder.encode(nuevoUsuario.getContrasena()));
         usuario.setRut(nuevoUsuario.getRut());
+        usuario.setRol("ROLE_CLIENTE");
         return usuarioRepository.save(usuario);
     }
 
@@ -52,7 +57,7 @@ public class UsuarioService {
         usuarioExistente.setNombre(nuevoUsuario.getNombre());
         usuarioExistente.setApellido(nuevoUsuario.getApellido());
         usuarioExistente.setCorreo(nuevoUsuario.getCorreo());
-        usuarioExistente.setContrasena(nuevoUsuario.getContrasena());
+        usuarioExistente.setContrasena(passwordEncoder.encode(nuevoUsuario.getContrasena()));
         usuarioExistente.setRut(nuevoUsuario.getRut());
         return usuarioRepository.save(usuarioExistente);
     }

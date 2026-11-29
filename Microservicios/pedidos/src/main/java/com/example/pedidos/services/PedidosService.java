@@ -1,12 +1,18 @@
 package com.example.pedidos.services;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.example.pedidos.models.dto.CarritoItemDTO;
+import com.example.pedidos.models.entities.DetallePedido;
 import com.example.pedidos.models.entities.Pedidos;
 import com.example.pedidos.models.request.ActualizarPedido;
 import com.example.pedidos.models.request.AgregarPedido;
@@ -18,44 +24,94 @@ public class PedidosService {
     @Autowired
     private PedidosRepository pedidosRepository;
 
-    // Obtener todos los pedidos
+    @Autowired
+    private RestTemplate restTemplate;
+
+    @Value("${api.carrito.url}")
+    private String carritoUrl;
+
+    // 1. Obtener pedidos (Todos para el admin, o por usuario)
     public List<Pedidos> obtenerTodosLosPedidos() {
         return pedidosRepository.findAll();
     }
 
-    // Obtener pedido por ID
+    public List<Pedidos> obtenerPedidosPorUsuario(int idUsuario) {
+        return pedidosRepository.findByIdUsuario(idUsuario);
+    }
+
     public Pedidos obtenerPedidoPorId(int idPedido) {
-        Pedidos pedido = pedidosRepository.findById(idPedido).orElse(null);
-        if (pedido == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Pedido no encontrado");
+        return pedidosRepository.findById(idPedido)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pedido no encontrado"));
+    }
+
+    // 2. Crear un pedido desde el carrito
+    public Pedidos crearPedidoDesdeCarrito(AgregarPedido request) {
+        // A. Llamar al microservicio de Carrito para obtener los items
+        String url = carritoUrl + "/" + request.getIdUsuario();
+        CarritoItemDTO[] itemsCarrito;
+
+        try {
+            itemsCarrito = restTemplate.getForObject(url, CarritoItemDTO[].class);
+        } catch (Exception e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No se pudo obtener el carrito del usuario");
         }
-        return pedido;
+
+        if (itemsCarrito == null || itemsCarrito.length == 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El carrito está vacío");
+        }
+
+        // B. Crear la entidad Pedido
+        Pedidos nuevoPedido = new Pedidos();
+        nuevoPedido.setIdUsuario(request.getIdUsuario());
+        nuevoPedido.setFecha(LocalDate.now());
+        nuevoPedido.setEstado("PENDIENTE");
+
+        List<DetallePedido> detalles = new ArrayList<>();
+        int totalPedido = 0;
+
+        // C. Mapear items del carrito a detalles del pedido
+        for (CarritoItemDTO item : itemsCarrito) {
+            DetallePedido detalle = new DetallePedido();
+            detalle.setIdProducto(item.getIdProducto());
+            detalle.setCantidad(item.getCantidad());
+            detalle.setPrecioUnitario(item.getPrecioUnitario());
+            detalles.add(detalle);
+
+            totalPedido += item.getSubtotal();
+        }
+
+        nuevoPedido.setDetalles(detalles);
+        nuevoPedido.setTotal(totalPedido);
+
+        // D. Guardar el pedido
+        Pedidos pedidoGuardado = pedidosRepository.save(nuevoPedido);
+
+        // E. Vaciar el carrito del usuario (Llamada DELETE al microservicio de Carrito)
+        try {
+            // Asumiendo que en Carrito creaste un endpoint para vaciar el carrito
+            restTemplate.delete(carritoUrl + "/vaciar/" + request.getIdUsuario());
+        } catch (Exception e) {
+            // Si falla el vaciado, igual dejamos el pedido creado
+            System.out.println("No se pudo vaciar el carrito: " + e.getMessage());
+        }
+
+        return pedidoGuardado;
     }
 
-    // Agregar pedido
-    public Pedidos agregarPedido(AgregarPedido nuevoPedido) {
-        Pedidos pedido = new Pedidos();
-        pedido.setEstado(nuevoPedido.getEstadoPedido());
-        return pedidosRepository.save(pedido);
-    }
-
-    // Actualizar pedido
+    // 3. Actualizar estado (Ej: cuando se paga, pasa de PENDIENTE a PAGADO)
     public Pedidos actualizarPedido(ActualizarPedido nuevoPedido) {
-        Pedidos pedidoExistente = pedidosRepository.findById(nuevoPedido.getIdPedido()).orElse(null);
-        if (pedidoExistente == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Pedido no encontrado");
-        }
+        Pedidos pedidoExistente = pedidosRepository.findById(nuevoPedido.getIdPedido())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pedido no encontrado"));
+
         pedidoExistente.setEstado(nuevoPedido.getEstadoPedido());
         return pedidosRepository.save(pedidoExistente);
     }
 
-    // Eliminar pedido
     public String eliminarPedido(int idPedido) {
-        if (pedidosRepository.existsById(idPedido)) {
-            pedidosRepository.deleteById(idPedido);
-            return "Pedido eliminado correctamente";
-        } else {
+        if (!pedidosRepository.existsById(idPedido)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Pedido no encontrado");
         }
+        pedidosRepository.deleteById(idPedido);
+        return "Pedido eliminado correctamente";
     }
 }

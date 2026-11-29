@@ -1,18 +1,13 @@
 package com.example.pedidos.models.entities;
 
 import java.time.LocalDate;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import java.util.List;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
 @Data
-@Table(name = "pedido")
+@Table(name = "pedidos")
 public class Pedidos {
 
     @Id
@@ -26,8 +21,13 @@ public class Pedidos {
     private LocalDate fecha;
 
     @Column(nullable = false)
-    private String estado;
+    private String estado; // Ej: "PENDIENTE", "PAGADO", "ENVIADO"
 
     @Column(nullable = false)
     private int total;
+
+    // Relación uno a muchos con el detalle (los productos del pedido)
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @JoinColumn(name = "id_pedido")
+    private List<DetallePedido> detalles;
 }

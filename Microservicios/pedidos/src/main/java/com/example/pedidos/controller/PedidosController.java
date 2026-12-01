@@ -37,8 +37,11 @@ public class PedidosController {
     }
 
     @PostMapping("")
-    public ResponseEntity<Pedidos> crearPedido(@RequestBody AgregarPedido nuevoPedido) {
-        Pedidos pedidoCreado = pedidosService.crearPedidoDesdeCarrito(nuevoPedido);
+    public ResponseEntity<Pedidos> crearPedido(
+            @RequestBody AgregarPedido nuevoPedido,
+            @RequestHeader("Authorization") String token) { // <--- Extraemos el token
+
+        Pedidos pedidoCreado = pedidosService.crearPedidoDesdeCarrito(nuevoPedido, token);
         return ResponseEntity.status(HttpStatus.CREATED).body(pedidoCreado);
     }
 

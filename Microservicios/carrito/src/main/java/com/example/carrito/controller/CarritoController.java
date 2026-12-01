@@ -42,4 +42,10 @@ public class CarritoController {
         carritoService.eliminarItem(idCarrito, idUsuario);
         return ResponseEntity.noContent().build();
     }
+
+    @DeleteMapping("/vaciar/{idUsuario}")
+    public ResponseEntity<Void> vaciarCarrito(@PathVariable int idUsuario) {
+        carritoService.vaciarCarrito(idUsuario);
+        return ResponseEntity.noContent().build();
+    }
 }

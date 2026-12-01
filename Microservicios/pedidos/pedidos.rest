@@ -1,0 +1,12 @@
+###.POST
+POST http://127.0.0.1:8083/pedidos
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZG1pbkB0ZXN0LmNsIiwicm9sIjoiUk9MRV9BRE1JTiIsImlhdCI6MTc5NjA4NTczNSwiZXhwIjoxNzk2MDg2NjM1fQ.j-fwiiL93N1oLuSMXUNfF9G8gilW4n3Rn0_5d2-hDn6c4F-d8dXCou-D_tzSNEbX
+Content-Type: application/json
+
+{
+  "idUsuario": 1
+}
+
+###.GET
+GET http://127.0.0.1:8082/carrito/1
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZG1pbkB0ZXN0LmNsIiwicm9sIjoiUk9MRV9BRE1JTiIsImlhdCI6MTc5NjA4NTAwMCwiZXhwIjoxNzk2MDg1OTAwfQ.vq4J7AVGyX0x2Rm_aIamo8_vWSDZRb128nALE68iy8p7x786BKtJnR4V3dTCgUPk

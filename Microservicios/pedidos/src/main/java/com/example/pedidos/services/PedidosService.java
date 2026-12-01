@@ -45,15 +45,33 @@ public class PedidosService {
     }
 
     // 2. Crear un pedido desde el carrito
-    public Pedidos crearPedidoDesdeCarrito(AgregarPedido request) {
+    // 2. Crear un pedido desde el carrito
+    public Pedidos crearPedidoDesdeCarrito(AgregarPedido request, String token) {
         // A. Llamar al microservicio de Carrito para obtener los items
         String url = carritoUrl + "/" + request.getIdUsuario();
-        CarritoItemDTO[] itemsCarrito;
+
+        // Configuramos los headers para enviar el token
+        org.springframework.http.HttpHeaders headers = new org.springframework.http.HttpHeaders();
+        headers.set("Authorization", token); // El token debe venir con "Bearer ..."
+
+        org.springframework.http.HttpEntity<Void> entity = new org.springframework.http.HttpEntity<>(headers);
+
+        CarritoItemDTO[] itemsCarrito = null;
 
         try {
-            itemsCarrito = restTemplate.getForObject(url, CarritoItemDTO[].class);
+            // Usamos exchange en lugar de getForObject para enviar los headers
+            org.springframework.http.ResponseEntity<CarritoItemDTO[]> response = restTemplate.exchange(
+                    url,
+                    org.springframework.http.HttpMethod.GET,
+                    entity,
+                    CarritoItemDTO[].class);
+            itemsCarrito = response.getBody();
+
         } catch (Exception e) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No se pudo obtener el carrito del usuario");
+            // Imprimimos el error real en consola para saber qué pasó
+            System.out.println("ERROR LLAMANDO A CARRITO: " + e.getMessage());
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "No se pudo obtener el carrito del usuario: " + e.getMessage());
         }
 
         if (itemsCarrito == null || itemsCarrito.length == 0) {
@@ -86,12 +104,14 @@ public class PedidosService {
         // D. Guardar el pedido
         Pedidos pedidoGuardado = pedidosRepository.save(nuevoPedido);
 
-        // E. Vaciar el carrito del usuario (Llamada DELETE al microservicio de Carrito)
+        // E. Vaciar el carrito del usuario
         try {
-            // Asumiendo que en Carrito creaste un endpoint para vaciar el carrito
-            restTemplate.delete(carritoUrl + "/vaciar/" + request.getIdUsuario());
+            restTemplate.exchange(
+                    carritoUrl + "/vaciar/" + request.getIdUsuario(),
+                    org.springframework.http.HttpMethod.DELETE,
+                    entity, // Reutilizamos la entidad con los headers
+                    Void.class);
         } catch (Exception e) {
-            // Si falla el vaciado, igual dejamos el pedido creado
             System.out.println("No se pudo vaciar el carrito: " + e.getMessage());
         }
 

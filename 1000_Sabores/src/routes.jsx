@@ -27,45 +27,38 @@ export const routes = createBrowserRouter([
       { path: "/nosotros", element: <Nosotros /> },
       { path: "/blogs", element: <Blog /> },
       { path: "/contacto", element: <Contacto /> },
-      
+      { path: "/carrito", element: <Carrito /> },
+
       // Rutas Protegidas (Requieren estar logueado)
-      { 
-        path: "/carrito", 
-        element: (
-          <RutaProtegida>
-            <Carrito />
-          </RutaProtegida>
-        ) 
-      },
-      { 
-        path: "/checkout", 
+      {
+        path: "/checkout",
         element: (
           <RutaProtegida>
             <Checkout />
           </RutaProtegida>
-        ) 
+        ),
       },
-      { 
-        path: "/pedido/:numero", 
+      {
+        path: "/pedido/:numero",
         element: (
           <RutaProtegida>
             <ResultadoPago />
           </RutaProtegida>
-        ) 
+        ),
       },
 
       // RUTA PROTEGIDA POR ROL (Solo ADMIN)
-      { 
-        path: "/home-admin", 
+      {
+        path: "/home-admin",
         element: (
           <RutaProtegida rolesPermitidos={["ROLE_ADMIN"]}>
             <HomeAdmin />
           </RutaProtegida>
-        ) 
+        ),
       },
     ],
   },
   // Rutas de autenticación (sin Layout de Navbar/Footer)
   { path: "/inicio-sesion", element: <InicioSesion /> },
-  { path: "/registro-usuario", element: <RegistroUsuario /> }
+  { path: "/registro-usuario", element: <RegistroUsuario /> },
 ]);

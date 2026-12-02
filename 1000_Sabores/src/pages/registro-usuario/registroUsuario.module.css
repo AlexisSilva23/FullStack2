@@ -1,4 +1,144 @@
-.botonCafe {
-    background-color: #8B4513 !important; 
-    color: white !important;
+.pagina {
+    padding-top: 1.5rem;
+    padding-bottom: 4.5rem;
+}
+
+.logoContenedor {
+    text-align: center;
+    margin-bottom: 1.25rem;
+}
+
+.logo {
+    width: min(200px, 55vw);
+    height: auto;
+    display: inline-block;
+    mix-blend-mode: multiply;
+}
+
+.tarjeta {
+    background-color: #FFFFFF;
+    border: 1px solid #ECE8EE;
+    border-top: 2px solid var(--color-acento);
+    border-radius: var(--radio-tarjeta);
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.kicker {
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #8D8791;
+    margin-bottom: 0.35rem;
+}
+
+.titulo {
+    font-family: var(--fuente-titulo);
+    font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--color-chocolate);
+    margin-bottom: 0;
+}
+
+.encabezado::after {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 1.5px;
+    background-color: var(--color-acento);
+    margin: 1.15rem auto 0;
+}
+
+.etiqueta {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #5E5962;
+    margin-bottom: 0.45rem;
+}
+
+.input {
+    border-radius: var(--radio-tarjeta);
+    border: 1px solid #E2DCE6;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.94rem;
+    color: var(--color-marron-oscuro);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input::placeholder {
+    color: #B5B0B8;
+    font-size: 0.88rem;
+}
+
+.input:focus {
+    border-color: var(--color-acento);
+    box-shadow: 0 0 0 0.18rem rgba(214, 180, 99, 0.22);
+}
+
+.acciones {
+    margin-top: 1.75rem;
+    text-align: center;
+}
+
+button.botonCafe {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 220px;
+    background-color: var(--color-chocolate);
+    border: 1.5px solid var(--color-acento);
+    color: #FFFFFF;
+    border-radius: var(--radio-boton);
+    padding: 0.75rem 2.5rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(74, 44, 42, 0.16);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+button.botonCafe:hover,
+button.botonCafe:focus-visible {
+    background-color: var(--color-acento-oscuro);
+    border-color: var(--color-acento-oscuro);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(74, 44, 42, 0.24);
+    outline: none;
+}
+
+button.botonCafe:active {
+    transform: translateY(0);
+}
+
+.pieFormulario {
+    text-align: center;
+    font-size: 0.88rem;
+    color: #6E6A72;
+    margin: 1.75rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid #F1EDF3;
+}
+
+.enlaceLogin {
+    color: var(--color-chocolate);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.enlaceLogin:hover {
+    color: var(--color-acento-oscuro);
+    border-bottom-color: var(--color-acento);
 }

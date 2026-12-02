@@ -3,13 +3,10 @@ import { useProductos } from "../../context/productosContext";
 import TarjetaProducto from "../../components/tarjeta-producto/tarjetaProducto";
 import estilos from "./productos.module.css";
 
-
-
 function Productos() {
   const { productos } = useProductos();
 
   const categorias = [...new Set(productos.map((p) => p.categoria))];
-
 
   const [categoria, setCategoria] = useState("Todas");
   const [precioMax, setPrecioMax] = useState("");
@@ -20,55 +17,77 @@ function Productos() {
       (precioMax === "" || p.precio <= Number(precioMax))
   );
 
-  return (
-    <main className="container my-5">
-      <h1 className={estilos.titulo}>Productos</h1>
+  const limpiarFiltros = () => {
+    setCategoria("Todas");
+    setPrecioMax("");
+  };
 
-      <div className={estilos.categorias}>
+  return (
+    <main className={`container ${estilos.pagina}`}>
+      <header className={estilos.encabezado}>
+        <p className={estilos.kicker}>Alta repostería artesanal</p>
+        <h1 className={estilos.titulo}>Productos</h1>
+      </header>
+
+      <nav className={estilos.categorias} aria-label="Filtrar por categoría">
         <button
+          type="button"
           className={`${estilos.categoria} ${categoria === "Todas" ? estilos.activa : ""}`}
           onClick={() => setCategoria("Todas")}
         >
+          <span className={estilos.iconoTodas} aria-hidden="true">✦</span>
           <span className={estilos.nombreCategoria}>Todas</span>
         </button>
 
         {categorias.map((cat) => {
-          const imagen = productos.find((p) => p.categoria === cat).imagen;
+          const imagen = productos.find((p) => p.categoria === cat)?.imagen;
           return (
             <button
+              type="button"
               key={cat}
               className={`${estilos.categoria} ${categoria === cat ? estilos.activa : ""}`}
               onClick={() => setCategoria(cat)}
             >
-              <img src={imagen} alt={cat} className={estilos.imagenCategoria} />
+              {imagen && (
+                <img src={imagen} alt={cat} className={estilos.imagenCategoria} />
+              )}
               <span className={estilos.nombreCategoria}>{cat}</span>
             </button>
           );
         })}
-      </div>
+      </nav>
 
-      <div className={estilos.barraFiltros}>
+      <section className={estilos.barraFiltros}>
         <h2 className={estilos.subtitulo}>
-          {categoria} <small>({filtrados.length})</small>
+          {categoria} <span className={estilos.contador}>({filtrados.length})</span>
         </h2>
 
         <label className={estilos.filtroPrecio}>
-          Precio máximo
+          <span className={estilos.etiquetaPrecio}>Precio máximo</span>
           <input
             type="number"
-            className="form-control"
+            className={`form-control ${estilos.inputPrecio}`}
             placeholder="Ej: 30000"
             min="0"
             value={precioMax}
             onChange={(e) => setPrecioMax(e.target.value)}
           />
         </label>
-      </div>
+      </section>
 
       {filtrados.length === 0 ? (
-        <p className={estilos.vacio}>No hay productos con esos filtros.</p>
+        <section className={estilos.vacio}>
+          <p className={estilos.textoVacio}>No hay productos con esos filtros.</p>
+          <button
+            type="button"
+            className="btn btn-chocolate"
+            onClick={limpiarFiltros}
+          >
+            Ver todos los productos
+          </button>
+        </section>
       ) : (
-        <div className="row">
+        <div className="row g-4">
           {filtrados.map((producto) => (
             <TarjetaProducto key={producto.codigo} producto={producto} />
           ))}

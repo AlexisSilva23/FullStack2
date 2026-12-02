@@ -4,16 +4,21 @@ import { Cart3, CartX, ArrowLeft, ListUl, Receipt, Trash, CreditCard, X } from "
 import { useProductos } from "../../context/productosContext";
 import Alerta from "../../components/alert/alert";
 import { useCart } from "../../context/cartContext";
+import estilos from "./carrito.module.css";
 
 function Carrito() {
-  const { productos } = useProductos();
-  const { items, updateQty, removeItem, clearCart, totalItems, totalPrecio } = useCart();
+  const { productos = [] } = useProductos();
+  const { items = [], updateQty, removeItem, clearCart, totalItems = 0, totalPrecio = 0 } = useCart();
   const [mensaje, setMensaje] = useState(null);
 
-  const lineas = items.map((item) => ({
-    ...productos.find((p) => p.codigo === item.codigo),
-    cantidad: item.cantidad,
-  }));
+  const lineas = items
+    .map((item) => {
+      const productoEncontrado = productos.find((p) => p.codigo === item.codigo);
+      return productoEncontrado
+        ? { ...productoEncontrado, cantidad: item.cantidad }
+        : null;
+    })
+    .filter(Boolean);
 
   const cambiarCantidad = (codigo, nuevaCantidad) => {
     const r = updateQty(codigo, nuevaCantidad);
@@ -27,86 +32,131 @@ function Carrito() {
     }
   };
 
-
   return (
-    <main className="container my-5">
-      <h1 className="display-4 text-chocolate"><Cart3 /> Carrito de Compras</h1>
-      <hr />
+    <main className={`container ${estilos.pagina}`}>
+      <header className={estilos.encabezado}>
+        <p className={estilos.kicker}>Tu selección</p>
+        <h1 className={estilos.titulo}>
+          <Cart3 className={estilos.iconoTitulo} /> Carrito de Compras
+        </h1>
+      </header>
 
       <Alerta mensaje={mensaje?.texto} tipo={mensaje?.tipo} onCerrar={() => setMensaje(null)} />
 
       {lineas.length === 0 ? (
-        <div className="text-center py-5">
-          <CartX size={64} className="text-muted" />
-          <h3 className="mt-3 text-chocolate">Tu carrito está vacío</h3>
-          <p className="text-secondary">¡Explora nuestros productos y añade tus favoritos!</p>
-          <Link to="/productos" className="btn btn-chocolate mt-3"><ArrowLeft /> Ver Productos</Link>
-        </div>
+        <section className={estilos.vacio}>
+          <CartX size={52} className={estilos.iconoVacio} />
+          <h3 className={estilos.tituloVacio}>Tu carrito está vacío</h3>
+          <p className={estilos.textoVacio}>
+            ¡Explora nuestros productos y añade tus favoritos!
+          </p>
+          <Link to="/productos" className="btn btn-chocolate">
+            <ArrowLeft className="me-2" /> Ver Productos
+          </Link>
+        </section>
       ) : (
-        <div className="row">
-          <div className="col-lg-8 mb-4">
-            <div className="card shadow-sm">
-              <div className="card-body">
-                <h5 className="card-title text-chocolate"><ListUl /> Productos seleccionados</h5>
+        <div className="row g-4 align-items-start">
+          <div className="col-lg-8">
+            <section className={estilos.panel}>
+              <h5 className={estilos.subtituloPanel}>
+                <ListUl className="me-2" /> Productos seleccionados
+              </h5>
 
+              <div className={estilos.lista}>
                 {lineas.map((p) => (
-                  <div key={p.codigo} className="row align-items-center py-3 border-bottom">
+                  <div key={p.codigo} className={`row align-items-center g-3 ${estilos.fila}`}>
                     <div className="col-3 col-md-2">
-                      <img src={p.imagen} alt={p.nombre} className="img-fluid rounded" />
+                      <div className={estilos.marcoImg}>
+                        <img src={p.imagen} alt={p.nombre} className={estilos.imagen} />
+                      </div>
                     </div>
+
                     <div className="col-9 col-md-4">
-                      <h6 className="mb-1">{p.nombre}</h6>
-                      <small className="text-muted">{p.categoria}</small>
+                      <h6 className={estilos.nombreProducto}>{p.nombre}</h6>
+                      <small className={estilos.categoria}>{p.categoria}</small>
                     </div>
-                    <div className="col-4 col-md-2 text-center">
-                      ${p.precio.toLocaleString("es-CL")}
+
+                    <div className={`col-4 col-md-2 text-md-center ${estilos.precioUnitario}`}>
+                      ${(p.precio || 0).toLocaleString("es-CL")}
                     </div>
-                    <div className="col-4 col-md-2 d-flex align-items-center justify-content-center gap-2">
-                      <button className="btn btn-sm btn-outline-secondary"
-                        onClick={() => cambiarCantidad(p.codigo, p.cantidad - 1)}>−</button>
-                      <span>{p.cantidad}</span>
-                      <button className="btn btn-sm btn-outline-secondary"
-                        onClick={() => cambiarCantidad(p.codigo, p.cantidad + 1)}>+</button>
+
+                    <div className="col-4 col-md-2 d-flex justify-content-center">
+                      <div className={estilos.controlCantidad}>
+                        <button
+                          type="button"
+                          className={estilos.btnCantidad}
+                          onClick={() => cambiarCantidad(p.codigo, p.cantidad - 1)}
+                          aria-label="Disminuir cantidad"
+                        >
+                          −
+                        </button>
+                        <span className={estilos.valorCantidad}>{p.cantidad}</span>
+                        <button
+                          type="button"
+                          className={estilos.btnCantidad}
+                          onClick={() => cambiarCantidad(p.codigo, p.cantidad + 1)}
+                          aria-label="Aumentar cantidad"
+                        >
+                          +
+                        </button>
+                      </div>
                     </div>
-                    <div className="col-4 col-md-2 text-end">
-                      ${(p.precio * p.cantidad).toLocaleString("es-CL")}
-                      <button className="btn btn-sm btn-outline-danger ms-2" onClick={() => removeItem(p.codigo)}>
-                        <X />
+
+                    <div className="col-4 col-md-2 d-flex align-items-center justify-content-end gap-2">
+                      <span className={estilos.subtotal}>
+                        ${((p.precio || 0) * p.cantidad).toLocaleString("es-CL")}
+                      </span>
+                      <button
+                        type="button"
+                        className={estilos.btnEliminar}
+                        onClick={() => removeItem(p.codigo)}
+                        aria-label={`Eliminar ${p.nombre}`}
+                      >
+                        <X size={18} />
                       </button>
                     </div>
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
           </div>
 
           <div className="col-lg-4">
-            <div className="card shadow-sm">
-              <div className="card-body">
-                <h5 className="card-title text-chocolate"><Receipt /> Resumen de Compra</h5>
-                <hr />
-                <div className="d-flex justify-content-between">
-                  <span>Productos ({totalItems})</span>
-                  <span>${totalPrecio.toLocaleString("es-CL")}</span>
-                </div>
-                <div className="d-flex justify-content-between mt-2">
-                  <span>Envío</span>
-                  <span className="text-success">Gratis</span>
-                </div>
-                <hr />
-                <div className="d-flex justify-content-between fs-5">
-                  <span>Total</span>
-                  <strong>${totalPrecio.toLocaleString("es-CL")}</strong>
-                </div>
-                <hr />
-                <div className="d-grid gap-2">
-                  <button className="btn btn-outline-danger" onClick={vaciar}><Trash /> Vaciar Carrito</button>
-                  <Link to="/checkout" className="btn btn-chocolate">
-                    <CreditCard /> Finalizar compra
-                  </Link>
-                </div>
+            <aside className={estilos.resumen}>
+              <h5 className={estilos.subtituloPanel}>
+                <Receipt className="me-2" /> Resumen de Compra
+              </h5>
+
+              <div className={estilos.lineaResumen}>
+                <span>Productos ({totalItems})</span>
+                <span>${(totalPrecio || 0).toLocaleString("es-CL")}</span>
               </div>
-            </div>
+
+              <div className={estilos.lineaResumen}>
+                <span>Envío</span>
+                <span className={estilos.envioGratis}>Gratis</span>
+              </div>
+
+              <hr className={estilos.divisor} />
+
+              <div className={estilos.lineaTotal}>
+                <span>Total</span>
+                <strong>${(totalPrecio || 0).toLocaleString("es-CL")}</strong>
+              </div>
+
+              <div className={estilos.accionesResumen}>
+                <Link to="/checkout" className={`btn btn-chocolate ${estilos.botonFull}`}>
+                  <CreditCard className="me-2" /> Finalizar compra
+                </Link>
+                <button
+                  type="button"
+                  className={`btn ${estilos.botonVaciar}`}
+                  onClick={vaciar}
+                >
+                  <Trash className="me-2" /> Vaciar Carrito
+                </button>
+              </div>
+            </aside>
           </div>
         </div>
       )}

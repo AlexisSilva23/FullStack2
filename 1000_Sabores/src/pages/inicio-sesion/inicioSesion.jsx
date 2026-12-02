@@ -1,31 +1,29 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import Navbar from '../../components/navbar/navbar';
-import { useAuth } from '../../context/authContext';
-import './inicioSesion.module.css';
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import Navbar from "../../components/navbar/navbar";
+import { useAuth } from "../../context/authContext";
+import estilos from "./inicioSesion.module.css";
 
 function InicioSesion() {
-  const [correo, setCorreo] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [correo, setCorreo] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
   const navigate = useNavigate();
-  const { login } = useAuth(); // Traemos la función login real
+  const { login } = useAuth();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
+    setError("");
 
-    if (correo === '' || password === '') {
-      setError('Todos los campos son obligatorios');
+    if (correo === "" || password === "") {
+      setError("Todos los campos son obligatorios");
       return;
     }
 
-    // Llamamos al backend a través del contexto
     const resultado = await login(correo, password);
 
     if (resultado.ok) {
-      // Si el login es exitoso, redirigimos (el contexto ya guardó el token)
-      navigate('/'); 
+      navigate("/");
     } else {
       setError(resultado.error);
     }
@@ -35,53 +33,72 @@ function InicioSesion() {
     <>
       <Navbar />
 
-      <main className="container mt-4 mb-5">
+      <main className={`container ${estilos.pagina}`}>
         <div className="row justify-content-center">
-          <div className="col-md-8">
-            <div className="card shadow-sm">
-              <div className="card-body p-4 mb-4">
-                <img src="/img/logo.png" alt="Logo" className="logo_img d-block mx-auto mb-3" />
-                <h2 className="Titulo_formulario text-center mb-4">PASTELERIA MIL SABORES</h2>
+          <div className="col-md-8 col-lg-6">
+            <section className={estilos.tarjeta}>
+              <header className={estilos.encabezado}>
+                <img
+                  src="/img/logoModerno.png"
+                  alt="Logo"
+                  className={estilos.logo}
+                />
+                <p className={estilos.kicker}>Acceso clientes</p>
+                <h2 className={estilos.titulo}>PASTELERIA MIL SABORES</h2>
+              </header>
 
-                {error && <div className="alert alert-danger">{error}</div>}
+              {error && (
+                <div className={`alert alert-danger ${estilos.alerta}`}>
+                  {error}
+                </div>
+              )}
 
-                <form onSubmit={handleSubmit}>
-                  <div className="mb-3">
-                    <label htmlFor="correo" className="form-label">
-                      Correo electronico
-                    </label>
-                    <input
-                      id="correo"
-                      className="form-control"
-                      type="email"
-                      placeholder="Ej: AntonioQuinto@duocuc.cl"
-                      value={correo}
-                      onChange={(e) => setCorreo(e.target.value)}
-                    />
-                  </div>
+              <form onSubmit={handleSubmit}>
+                <div className="mb-3">
+                  <label htmlFor="correo" className={estilos.etiqueta}>
+                    Correo electronico
+                  </label>
+                  <input
+                    id="correo"
+                    className={`form-control ${estilos.input}`}
+                    type="email"
+                    placeholder="Ej: AntonioQuinto@duocuc.cl"
+                    value={correo}
+                    onChange={(e) => setCorreo(e.target.value)}
+                  />
+                </div>
 
-                  <div className="mb-3">
-                    <label htmlFor="password" className="form-label">
-                      Contraseña
-                    </label>
-                    <input
-                      id="password"
-                      className="form-control"
-                      type="password"
-                      placeholder="Ej: 123456789"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                    />
-                    <br />
-                    <div className="d-grid">
-                      <button className="btn btn-dark btn-lg" type="submit">
-                        INICIAR SESION
-                      </button>
-                    </div>
-                  </div>
-                </form>
-              </div>
-            </div>
+                <div className="mb-4">
+                  <label htmlFor="password" className={estilos.etiqueta}>
+                    Contraseña
+                  </label>
+                  <input
+                    id="password"
+                    className={`form-control ${estilos.input}`}
+                    type="password"
+                    placeholder="Ej: 123456789"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                </div>
+
+                <div className="d-grid">
+                  <button
+                    className={estilos.botonSubmit}
+                    type="submit"
+                  >
+                    INICIAR SESION
+                  </button>
+                </div>
+              </form>
+
+              <p className={estilos.pieFormulario}>
+                ¿Aún no tienes cuenta?{" "}
+                <Link to="/registro-usuario" className={estilos.enlaceRegistro}>
+                  Regístrate aquí
+                </Link>
+              </p>
+            </section>
           </div>
         </div>
       </main>

@@ -1,0 +1,51 @@
+.tarjeta {
+  height: 100%;
+  background-color: #FFFFFF;
+  border: 1px solid #ECE8EE;
+  border-radius: 4px;
+  box-shadow: none;
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+
+.tarjeta:hover {
+  border-color: rgba(150, 65, 120, 0.4);
+}
+
+.contenedorImagen {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: #FAF9FB;
+}
+
+.imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.tarjeta:hover .imagen {
+  transform: scale(1.03);
+}
+
+.cuerpo {
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.25rem 1.3rem;
+}
+
+.nombre {
+  font-family: var(--fuente-cuerpo);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #4A454D;
+  min-height: 2.5em;
+}
+
+.precio {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-chocolate);
+  margin-bottom: 14px;
+}

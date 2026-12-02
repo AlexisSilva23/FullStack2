@@ -1,0 +1,189 @@
+.pagina {
+    padding-top: 2rem;
+    padding-bottom: 4.5rem;
+}
+
+/* Encabezado principal */
+.encabezado {
+    text-align: center;
+    margin-bottom: 3.25rem;
+}
+
+.kicker {
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #8D8791;
+    margin-bottom: 0.45rem;
+}
+
+.tituloPrincipal {
+    font-family: var(--fuente-titulo);
+    font-size: clamp(2rem, 4.2vw, 2.85rem);
+    font-weight: 700;
+    color: var(--color-chocolate);
+    margin-bottom: 0;
+}
+
+.encabezado::after {
+    content: "";
+    display: block;
+    width: 46px;
+    height: 1.5px;
+    background-color: var(--color-acento);
+    margin: 1.25rem auto 0;
+}
+
+/* Bloques de historia */
+.tarjetaHistoria {
+    height: 100%;
+    background-color: #FFFFFF;
+    border: 1px solid #ECE8EE;
+    border-top: 2px solid var(--color-acento);
+    border-radius: var(--radio-tarjeta);
+    padding: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.etiqueta {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-acento);
+    margin-bottom: 0.55rem;
+}
+
+.tituloBloque {
+    font-family: var(--fuente-titulo);
+    font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+    font-weight: 700;
+    color: var(--color-chocolate);
+    margin-bottom: 1.25rem;
+}
+
+.parrafo {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #6E6A72;
+    margin-bottom: 1rem;
+}
+
+.parrafo:last-child {
+    margin-bottom: 0;
+}
+
+/* Banda destacada Convenio Duoc UC */
+.convenio {
+    position: relative;
+    overflow: hidden;
+    background-color: #FFFFFF;
+    border-top: 1px solid rgba(214, 180, 99, 0.55);
+    border-bottom: 1px solid rgba(214, 180, 99, 0.55);
+    padding: 3.25rem 1.5rem;
+    margin-bottom: 4rem;
+    text-align: center;
+}
+
+.curvasConvenio {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--color-acento);
+    stroke-opacity: 0.38;
+    stroke-width: 1.25;
+    pointer-events: none;
+}
+
+.contenidoConvenio {
+    position: relative;
+    z-index: 1;
+    max-width: 48rem;
+    margin: 0 auto;
+}
+
+.tituloConvenio {
+    font-family: var(--fuente-titulo);
+    font-size: clamp(1.65rem, 3vw, 2.15rem);
+    font-weight: 700;
+    color: var(--color-chocolate);
+    margin-bottom: 1.15rem;
+}
+
+.parrafoConvenio {
+    font-size: 0.96rem;
+    line-height: 1.8;
+    color: #6E6A72;
+    margin-bottom: 1.1rem;
+}
+
+.destacadoConvenio {
+    font-family: var(--fuente-titulo);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-marron-oscuro);
+    margin-bottom: 0;
+}
+
+/* Equipo de desarrolladores */
+.equipoSeccion {
+    padding-top: 0.5rem;
+}
+
+.encabezadoEquipo {
+    text-align: center;
+    margin-bottom: 2.75rem;
+}
+
+.tituloEquipo {
+    font-family: var(--fuente-titulo);
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 700;
+    color: var(--color-chocolate);
+    margin-bottom: 0;
+}
+
+.tarjetaDev {
+    height: 100%;
+    background-color: #FFFFFF;
+    border: 1px solid #ECE8EE;
+    border-radius: var(--radio-tarjeta);
+    padding: 2.25rem 1.75rem;
+    text-align: center;
+    transition: border-color 0.25s ease;
+}
+
+.tarjetaDev:hover {
+    border-color: var(--color-acento);
+}
+
+.circuloIcono {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--color-superficie);
+    border: 1px solid rgba(214, 180, 99, 0.55);
+    color: var(--color-chocolate);
+    font-size: 1.45rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.15rem;
+}
+
+.nombreDev {
+    font-family: var(--fuente-titulo);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-chocolate);
+    margin-bottom: 0.75rem;
+}
+
+.rolDev {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #6E6A72;
+    margin-bottom: 0;
+}

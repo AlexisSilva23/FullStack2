@@ -1,0 +1,12 @@
+package com.duoc.usuarios.models.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+@Data
+@AllArgsConstructor
+public class AuthResponse {
+    private String token;
+    private String tipo;
+    private long expiraEn;
+}

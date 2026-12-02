@@ -1,0 +1,203 @@
+.pagina {
+  padding-top: 2rem;
+  padding-bottom: 4.5rem;
+}
+
+/* Encabezado minimalista */
+.encabezado {
+  text-align: center;
+  margin-bottom: 2.75rem;
+}
+
+.kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #8D8791;
+  margin-bottom: 0.45rem;
+}
+
+.titulo {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2rem, 4.2vw, 2.85rem);
+  font-weight: 700;
+  color: var(--color-chocolate);
+  margin-bottom: 0;
+}
+
+.encabezado::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 1.5px;
+  background-color: var(--color-acento);
+  margin: 1.25rem auto 0;
+}
+
+/* Selector de categorías tipo píldora editorial */
+.categorias {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-bottom: 2.5rem;
+}
+
+.categoria {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 1.05rem 0.4rem 0.45rem;
+  background-color: #FFFFFF;
+  border: 1px solid #E8E3EB;
+  border-radius: var(--radio-boton);
+  color: #5E5962;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.categoria:hover {
+  border-color: var(--color-acento);
+  color: var(--color-chocolate);
+  transform: translateY(-1px);
+}
+
+.activa {
+  background-color: var(--color-chocolate);
+  border-color: var(--color-chocolate);
+  color: #FFFFFF;
+}
+
+.activa:hover {
+  border-color: var(--color-chocolate);
+  color: #FFFFFF;
+}
+
+.iconoTodas {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--color-superficie);
+  color: var(--color-acento);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.activa .iconoTodas {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--color-acento);
+}
+
+.imagenCategoria {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 1px solid rgba(214, 180, 99, 0.45);
+  flex-shrink: 0;
+}
+
+.activa .imagenCategoria {
+  border-color: var(--color-acento);
+}
+
+.nombreCategoria {
+  line-height: 1.2;
+}
+
+/* Barra de subtítulo y filtro de precio */
+.barraFiltros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #ECE8EE;
+}
+
+.subtitulo {
+  font-family: var(--fuente-titulo);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--color-chocolate);
+  margin: 0;
+}
+
+.contador {
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #8D8791;
+}
+
+.filtroPrecio {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+}
+
+.etiquetaPrecio {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7A757E;
+  white-space: nowrap;
+}
+
+.inputPrecio {
+  width: 155px;
+  border-radius: var(--radio-boton);
+  border: 1px solid #E2DCE6;
+  padding: 0.42rem 0.95rem;
+  font-size: 0.9rem;
+  color: var(--color-marron-oscuro);
+}
+
+.inputPrecio:focus {
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 0.18rem rgba(214, 180, 99, 0.22);
+}
+
+/* Estado sin resultados */
+.vacio {
+  text-align: center;
+  max-width: 28rem;
+  margin: 2rem auto;
+  padding: 3rem 2rem;
+  background-color: #FFFFFF;
+  border: 1px solid #ECE8EE;
+  border-radius: var(--radio-tarjeta);
+}
+
+.textoVacio {
+  color: #6E6A72;
+  font-size: 0.96rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 576px) {
+  .barraFiltros {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filtroPrecio {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .inputPrecio {
+    flex: 1;
+    max-width: 180px;
+  }
+}

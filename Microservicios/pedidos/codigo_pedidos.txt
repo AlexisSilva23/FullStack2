@@ -1,0 +1,377 @@
+﻿
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\pedidos\pom.xml ---
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.1.2</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>com.example</groupId>
+	<artifactId>pedidos</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name/>
+	<description/>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+	<properties>
+		<java.version>21</java.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webflux</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webflux-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>default-compile</id>
+						<phase>compile</phase>
+						<goals>
+							<goal>compile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+					<execution>
+						<id>default-testCompile</id>
+						<phase>test-compile</phase>
+						<goals>
+							<goal>testCompile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\pedidos\solicitudes.rest ---
+
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\pedidos\src\main\java\com\example\pedidos\PedidosApplication.java ---
+
+package com.example.pedidos;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class PedidosApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(PedidosApplication.class, args);
+	}
+
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\pedidos\src\main\java\com\example\pedidos\controller\PedidosController.java ---
+
+package com.example.pedidos.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.pedidos.models.entities.Pedidos;
+import com.example.pedidos.models.request.ActualizarPedido;
+import com.example.pedidos.models.request.AgregarPedido;
+import com.example.pedidos.services.PedidosService;
+
+@RequestMapping("/pedidos")
+@RestController
+public class PedidosController {
+
+    @Autowired
+    private PedidosService pedidosService;
+
+    @GetMapping("")
+    public List<Pedidos> obtenerTodosLosPedidos() {
+        return pedidosService.obtenerTodosLosPedidos();
+    }
+
+    @GetMapping("/{idPedido}")
+    public Pedidos obtenerPedidoPorId(@PathVariable int idPedido) {
+        return pedidosService.obtenerPedidoPorId(idPedido);
+    }
+
+    @PostMapping("")
+    public Pedidos agregarPedidos(@RequestBody AgregarPedido nuevoPedido) {
+        return pedidosService.agregarPedido(nuevoPedido);
+    }
+
+    @PutMapping("")
+    public Pedidos actualizarPedidos(@RequestBody ActualizarPedido nuevoPedido) {
+        return pedidosService.actualizarPedido(nuevoPedido);
+    }
+
+    @DeleteMapping("/{idPedido}")
+    public void eliminarPedido(@PathVariable int idPedido) {
+        pedidosService.eliminarPedido(idPedido);
+    }
+
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\pedidos\src\main\java\com\example\pedidos\models\entities\Pedidos.java ---
+
+package com.example.pedidos.models.entities;
+
+import java.time.LocalDate;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.Data;
+
+@Entity
+@Data
+@Table(name = "pedido")
+public class Pedidos {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int idPedido;
+
+    @Column(nullable = false)
+    private int idUsuario;
+
+    @Column(nullable = false)
+    private LocalDate fecha;
+
+    @Column(nullable = false)
+    private String estado;
+
+    @Column(nullable = false)
+    private int total;
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\pedidos\src\main\java\com\example\pedidos\models\request\ActualizarPedido.java ---
+
+package com.example.pedidos.models.request;
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class ActualizarPedido {
+
+    @NotBlank
+    private int idPedido;
+
+    @NotBlank
+    private String estadoPedido;
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\pedidos\src\main\java\com\example\pedidos\models\request\AgregarPedido.java ---
+
+package com.example.pedidos.models.request;
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class AgregarPedido {
+
+    @NotBlank
+    private String estadoPedido;
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\pedidos\src\main\java\com\example\pedidos\repositories\PedidosRepository.java ---
+
+package com.example.pedidos.repositories;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import com.example.pedidos.models.entities.Pedidos;
+
+@Repository
+public interface PedidosRepository extends JpaRepository<Pedidos, Integer> {
+
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\pedidos\src\main\java\com\example\pedidos\services\PedidosService.java ---
+
+package com.example.pedidos.services;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+import com.example.pedidos.models.entities.Pedidos;
+import com.example.pedidos.models.request.ActualizarPedido;
+import com.example.pedidos.models.request.AgregarPedido;
+import com.example.pedidos.repositories.PedidosRepository;
+
+@Service
+public class PedidosService {
+
+    @Autowired
+    private PedidosRepository pedidosRepository;
+
+    // Obtener todos los pedidos
+    public List<Pedidos> obtenerTodosLosPedidos() {
+        return pedidosRepository.findAll();
+    }
+
+    // Obtener pedido por ID
+    public Pedidos obtenerPedidoPorId(int idPedido) {
+        Pedidos pedido = pedidosRepository.findById(idPedido).orElse(null);
+        if (pedido == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Pedido no encontrado");
+        }
+        return pedido;
+    }
+
+    // Agregar pedido
+    public Pedidos agregarPedido(AgregarPedido nuevoPedido) {
+        Pedidos pedido = new Pedidos();
+        pedido.setEstado(nuevoPedido.getEstadoPedido());
+        return pedidosRepository.save(pedido);
+    }
+
+    // Actualizar pedido
+    public Pedidos actualizarPedido(ActualizarPedido nuevoPedido) {
+        Pedidos pedidoExistente = pedidosRepository.findById(nuevoPedido.getIdPedido()).orElse(null);
+        if (pedidoExistente == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Pedido no encontrado");
+        }
+        pedidoExistente.setEstado(nuevoPedido.getEstadoPedido());
+        return pedidosRepository.save(pedidoExistente);
+    }
+
+    // Eliminar pedido
+    public String eliminarPedido(int idPedido) {
+        if (pedidosRepository.existsById(idPedido)) {
+            pedidosRepository.deleteById(idPedido);
+            return "Pedido eliminado correctamente";
+        } else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Pedido no encontrado");
+        }
+    }
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\pedidos\src\main\resources\application.properties ---
+
+spring.application.name=pedidos
+
+
+
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\Microservicios\pedidos\src\test\java\com\example\pedidos\PedidosApplicationTests.java ---
+
+package com.example.pedidos;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class PedidosApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}

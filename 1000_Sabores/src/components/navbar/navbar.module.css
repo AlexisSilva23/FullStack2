@@ -1,0 +1,159 @@
+.navbar {
+  background-color: #FFFFFF;
+  border-bottom: none;
+  padding: 1.1rem 0;
+  min-height: 132px;
+}
+
+.contenedor {
+  padding-left: clamp(1.25rem, 4vw, 3.5rem);
+  padding-right: clamp(1.25rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.logoContenedor {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: auto;
+  overflow: visible;
+  margin-right: 1rem;
+}
+
+.logo {
+  height: 110px;
+  width: auto;
+  max-width: none;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.listaEnlaces {
+  gap: 1.75rem;
+}
+
+.navbar .enlace {
+  color: var(--color-chocolate);
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  padding: 0.45rem 0.35rem;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background-color: transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.navbar .enlace:hover {
+  background-color: transparent;
+  color: var(--color-acento-oscuro);
+}
+
+.navbar .activo,
+.navbar .activo:hover {
+  background-color: transparent;
+  color: #D6B463;
+  border-bottom-color: var(--color-acento);
+}
+
+.zonaDerecha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+@media (min-width: 992px) {
+  .zonaDerecha {
+    margin-top: 0;
+  }
+}
+
+.grupoAuth {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background-color: #FAF8FB;
+  border: 1px solid #E5DFEA;
+  border-radius: 999px;
+  padding: 0.22rem 0.25rem 0.22rem 0.95rem;
+}
+
+.enlaceAuth {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-chocolate);
+  text-decoration: none;
+  padding: 0.38rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.enlaceAuth:hover {
+  color: var(--color-acento-oscuro);
+}
+
+.enlaceAuthActivo {
+  color: #C7A34F;
+}
+
+.saludoUsuario {
+  color: var(--color-chocolate);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.38rem 0.65rem;
+  white-space: nowrap;
+}
+
+.navbar .botonPildora {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 0.42rem 1.25rem;
+  border: 1.5px solid var(--color-chocolate);
+  border-radius: 999px;
+  color: var(--color-chocolate);
+  background-color: #FFFFFF;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar .botonPildora:hover,
+.navbar .botonPildora:focus-visible {
+  background-color: var(--color-chocolate);
+  border-color: var(--color-chocolate);
+  color: #FFFFFF;
+  outline: none;
+}
+
+.redesNavbar {
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.redesNavbar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--color-chocolate);
+  color: #FFFFFF;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.redesNavbar a:hover {
+  background-color: var(--color-acento-oscuro);
+  transform: translateY(-1px);
+}

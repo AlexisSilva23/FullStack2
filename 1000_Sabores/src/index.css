@@ -1,0 +1,67 @@
+:root {
+  --color-crema: #FFF9F0;
+  --color-superficie: #FBEFE2;
+  --color-acento: #A8D8C0;
+  --color-acento-oscuro: #5FA386;
+  --color-durazno: #FFD3B5;
+  --color-chocolate: #7A5645;
+  --color-marron-oscuro: #4E3B33;
+  --color-gris-claro: #B0BEC5;
+  --color-borde: rgba(122, 86, 69, 0.2);
+}
+
+html, body {
+  background-color: var(--color-crema);
+  font-family: 'Lato', sans-serif;
+  font-size: 16px;
+  color: var(--color-marron-oscuro);
+}
+
+h1, h2, h3, h4, h5, .card-title {
+  font-family: 'Pacifico', cursive;
+  font-weight: bold;
+  color: var(--color-marron-oscuro);
+}
+
+/* Utilidades de color usadas en las páginas */
+.text-chocolate { color: var(--color-chocolate); }
+.text-marron-oscuro { color: var(--color-marron-oscuro); }
+
+.btn-chocolate {
+  background-color: var(--color-chocolate);
+  border-color: var(--color-chocolate);
+  color: white;
+}
+.btn-chocolate:hover {
+  background-color: var(--color-marron-oscuro);
+  border-color: var(--color-marron-oscuro);
+  color: white;
+}
+
+.btn-outline-success {
+  border-color: var(--color-chocolate);
+  color: var(--color-chocolate);
+}
+.btn-outline-success:hover {
+  background-color: var(--color-chocolate);
+  border-color: var(--color-chocolate);
+  color: white;
+}
+
+.btn-dark {
+  background-color: var(--color-chocolate);
+  color: white;
+  border: none;
+}
+.btn-dark:hover {
+  background-color: var(--color-marron-oscuro);
+  color: white;
+}
+
+.badge {
+  background-color: var(--color-durazno) !important;
+  color: var(--color-marron-oscuro);
+  font-size: 11px;
+  padding: 3px 7px;
+  border-radius: 50%;
+}

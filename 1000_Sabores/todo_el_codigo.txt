@@ -1,0 +1,3517 @@
+﻿
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\components\alert\alert.jsx ---
+
+import { useEffect } from "react";
+
+function Alerta({mensaje, tipo = "success", onCerrar, duracion = 3000}) {
+    useEffect(() => {
+        if(!mensaje) return;
+        const timer = setTimeout(onCerrar, duracion);
+        return () => clearTimeout(timer);
+    }, [mensaje,onCerrar, duracion]);
+
+    if(!mensaje) return null;
+
+    return (
+        <div className={`alerta alert-${tipo} alert-dismissible shadow mt-3`} role="alert">
+            {mensaje}
+            <button type="button" className="btn-close" aria-label="Close" onClick={onCerrar}></button>
+        </div>
+    );
+}
+export default Alerta;
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\components\campo-formulario\campoFormulario.jsx ---
+
+function CampoFormulario({ etiqueta, nombre, error, requerido = false, children, ...props }) {
+  return (
+    <div className="mb-3">
+      <label htmlFor={nombre} className="form-label">
+        {etiqueta}
+        {requerido && <span className="text-danger"> *</span>}
+      </label>
+      {children ?? (
+        <input
+          id={nombre}
+          name={nombre}
+          className={`form-control ${error ? "is-invalid" : ""}`}
+          {...props}
+        />
+      )}
+      {error && <div className="invalid-feedback d-block">{error}</div>}
+    </div>
+  );
+}
+
+export default CampoFormulario;
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\components\footer\footer.jsx ---
+
+import { Link } from "react-router-dom";
+import * as Icon from "react-bootstrap-icons";
+import estilos from "./footer.module.css";
+import { useAuth } from "../../context/authContext";
+
+function Footer() {
+  const { usuario } = useAuth();
+
+  return (
+    <footer className={estilos.footer}>
+
+      <div className="container">
+
+        <div className="row align-items-center">
+
+          <div className="col-12 col-md-6 text-start mb-3 mb-md-0">
+
+            <h5 className={estilos.titulo}>NUESTRAS REDES SOCIALES</h5>
+            <div className={estilos.redesSociales}>
+              <a href="#" target="_blank" rel="noopener noreferrer" title="Facebook">
+                <Icon.Facebook size={28} />
+              </a>
+              <a href="#" target="_blank" rel="noopener noreferrer" title="Instagram">
+                <Icon.Instagram size={28} />
+              </a>
+              <a href="#" target="_blank" rel="noopener noreferrer" title="TikTok">
+                <Icon.Tiktok size={28} />
+              </a>
+            </div>
+          </div>
+
+          <div className="col-12 col-md-6 text-md-end">
+            <h5 className="mb-3">Â¿ERES NUEVO?</h5>
+            <p>Ãšnete y disfruta de las mejores ofertas</p>
+            <div className={estilos.botonesFooter}>
+              <Link to="/inicio-sesion" className="btn btn-outline-success">Iniciar SesiÃ³n</Link>
+              <Link to="/registro-usuario" className="btn btn-outline-success">Registrarse</Link>
+            </div>
+            <hr/>
+            <p>Si eres estudiante de DuocUC disfruta una torta gratis por tu cumpleaÃ±os!!!</p>
+          </div>
+        </div>
+
+        {!usuario && (
+          <div className="col-12 col-md-6">
+            <div className={estilos.botonesFooter}>
+              <Link to="/inicio-sesion" className="btn btn-outline-success">Iniciar SesiÃ³n</Link>
+              <Link to="/registro-usuario" className="btn btn-outline-success">Registrarse</Link>
+            </div>
+          </div>
+        )}
+
+        <p className={estilos.copyright}>
+          &copy; 2026 Mil Sabores. Todos los derechos reservados.
+        </p>
+      </div>
+    </footer>
+  );
+}
+
+export default Footer;
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\components\footer\footer.module.css ---
+
+.footer {
+  background-color: var(--color-superficie);
+  border-top: 2px solid var(--color-acento);
+  padding: 30px 0;
+  margin-top: 50px;
+}
+
+.titulo {
+  font-family: 'Pacifico', cursive;
+  font-size: 20px;
+  color: var(--color-marron-oscuro);
+  margin-bottom: 15px;
+}
+
+.redesSociales {
+  display: flex;
+  gap: 15px;
+}
+
+.redesSociales a {
+  color: var(--color-chocolate);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.redesSociales a:hover {
+  color: var(--color-acento-oscuro);
+}
+
+.botonesFooter {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-start;
+}
+
+.copyright {
+  text-align: center;
+  border-top: 1px solid var(--color-borde);
+  padding-top: 15px;
+  margin: 24px 0 0;
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  .botonesFooter {
+    justify-content: flex-end;
+  }
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\components\navbar\navbar.jsx ---
+
+import { Link, NavLink } from "react-router-dom";
+import estilos from "./navbar.module.css";
+import { useAuth } from "../../context/authContext";
+
+function Navbar() {
+  const link = ({ isActive }) => `nav-link ${estilos.enlace} ${isActive ? estilos.activo : ""}`;
+  const { usuario, logout } = useAuth();
+
+  return (
+    <header>
+      <nav className={`navbar navbar-expand-sm ${estilos.navbar}`}>
+        <div className="container-fluid">
+          <Link className="navbar-brand" to="/">
+            <img src="/img/logo.png" alt="Mil Sabores" className={estilos.logo} />
+          </Link>
+          <button
+            className="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span className="navbar-toggler-icon"></span>
+          </button>
+
+          <div className="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+            <ul className="navbar-nav align-items-center gap-2">
+              <li className="nav-item"><NavLink className={link} to="/">Inicio</NavLink></li>
+              <li className="nav-item"><NavLink className={link} to="/productos">Productos</NavLink></li>
+              <li className="nav-item"><NavLink className={link} to="/contacto">Contacto</NavLink></li>
+              <li className="nav-item"><NavLink className={link} to="/carrito">Carrito</NavLink></li>
+              {usuario ? (
+                <>
+                  <li className="nav-item"><span className="nav-link">Hola, {usuario.nombre}</span></li>
+                  <li className="nav-item">
+                    <button className={`btn nav-link ${estilos.enlace}`} onClick={logout}>Cerrar sesiÃ³n</button>
+                  </li>
+                </>
+              ) : (
+                <>
+                  <li className="nav-item"><NavLink className={link} to="/inicio-sesion">Iniciar SesiÃ³n</NavLink></li>
+                  <li className="nav-item"><NavLink className={link} to="/registro-usuario">Registrarse</NavLink></li>
+                </>
+              )}
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+  );
+}
+
+export default Navbar;
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\components\navbar\navbar.module.css ---
+
+.navbar {
+  background-color: var(--color-superficie);   /* antes #F5E6D3 */
+  border-bottom: 2px solid var(--color-acento); /* antes rosa */
+}
+
+.logo {
+  height: 60px;
+  width: auto;
+}
+
+.enlace {
+  color: #6b3f26;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.enlace:hover {
+  background-color: #e9d5c3;
+  color: #4a2a17;
+}
+
+.activo {
+  background-color: #6b3f26;
+  color: #fff;
+}
+
+.activo:hover {
+  background-color: #6b3f26;
+  color: #fff;
+}
+
+.nav-link:hover {
+  color: var(--color-acento-oscuro) !important; /* antes rosa */
+}
+
+.badge {
+  background-color: var(--color-durazno) !important;
+  color: var(--color-marron-oscuro);
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\components\tabla-pedido\tablaPedido.jsx ---
+
+import estilos from "./tablaPedido.module.css";
+
+function TablaPedido({ lineas, total, etiquetaTotal = "Total" }) {
+  return (
+    <>
+      <div className="table-responsive">
+        <table className="table align-middle">
+          <thead>
+            <tr>
+              <th>Imagen</th>
+              <th>Nombre</th>
+              <th>Precio</th>
+              <th>Cantidad</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {lineas.map((l) => (
+              <tr key={l.codigo}>
+                <td><img src={l.imagen} alt={l.nombre} className={estilos.miniatura} /></td>
+                <td>{l.nombre}</td>
+                <td>${l.precio.toLocaleString("es-CL")}</td>
+                <td>{l.cantidad}</td>
+                <td>${(l.precio * l.cantidad).toLocaleString("es-CL")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className={estilos.total}>
+        {etiquetaTotal}: ${total.toLocaleString("es-CL")}
+      </div>
+    </>
+  );
+}
+
+export default TablaPedido;
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\components\tabla-pedido\tablaPedido.module.css ---
+
+.miniatura {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.total {
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-chocolate);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\components\tarjeta-producto\tarjetaProducto.jsx ---
+
+import { Link } from "react-router-dom";
+import estilos from "./tarjetaProducto.module.css"
+
+function TarjetaProducto({ producto }) {
+  return (
+    <div className="col-md-3 mb-4">
+      <div className={`card ${estilos.tarjeta}`}>
+        <img src={producto.imagen} className="card-img-top" alt={producto.nombre} />
+        <div className="card-body">
+          <h5 className="card-title">{producto.nombre}</h5>
+          <p className="card-text">${producto.precio.toLocaleString("es-CL")}</p>
+          <Link to={`/detalle-producto/${producto.codigo}`} className="btn btn-outline-success">
+            Ver Producto
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default TarjetaProducto;
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\components\tarjeta-producto\tarjetaProducto.module.css ---
+
+.tarjeta {
+  height: 100%;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.contenedorImagen {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-bottom: 3px solid var(--color-acento);
+}
+
+.imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.cuerpo {
+  display: flex;
+  flex-direction: column;
+}
+
+.categoria {
+  align-self: flex-start;
+  background-color: var(--color-durazno);
+  color: var(--color-marron-oscuro);
+  font-size: 0.75rem;
+  padding: 2px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.nombre {
+  font-size: 1.05rem;
+  min-height: 2.6em;
+}
+
+.precio {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-chocolate);
+  margin-bottom: 12px;
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\components\layout.jsx ---
+
+import { Outlet } from "react-router-dom";
+import Navbar from "./navbar/navbar";
+import Footer from "./footer/footer";
+
+export default function Layout() {
+  return (
+    <>
+      <Navbar />
+      <Outlet />
+      <Footer />
+    </>
+  );
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\context\authContext.jsx ---
+
+import { createContext, useContext, useEffect, useState } from "react";
+
+const AuthContext = createContext();
+export const useAuth = () => useContext(AuthContext);
+
+const leer = (clave, valorPorDefecto) => {
+  try {
+    return JSON.parse(localStorage.getItem(clave)) ?? valorPorDefecto;
+  } catch {
+    return valorPorDefecto;
+  }
+};
+
+export function AuthProvider({ children }) {
+  const [usuario, setUsuario] = useState(() => leer("sesion", null));
+
+  // Cada vez que cambia la sesiÃ³n, se guarda o se borra de localStorage
+  useEffect(() => {
+    if (usuario) localStorage.setItem("sesion", JSON.stringify(usuario));
+    else localStorage.removeItem("sesion");
+  }, [usuario]);
+
+  // datos: { nombre, apellidos, email, password }
+  const registrar = (datos) => {
+    const usuarios = leer("usuarios", []);
+    if (usuarios.some((u) => u.email === datos.email)) {
+      return { ok: false, error: "Ese correo ya estÃ¡ registrado" };
+    }
+    usuarios.push({ ...datos, rol: "cliente" });
+    localStorage.setItem("usuarios", JSON.stringify(usuarios));
+    return { ok: true };
+  };
+
+  const login = (email, password) => {
+    const encontrado = leer("usuarios", []).find(
+      (u) => u.email === email && u.password === password
+    );
+    if (!encontrado) return { ok: false, error: "Correo o contraseÃ±a incorrectos" };
+
+    // A la sesiÃ³n se guarda todo menos la contraseÃ±a
+    const { password: _omitida, ...sinPassword } = encontrado;
+    setUsuario(sinPassword);
+    return { ok: true };
+  };
+
+  const logout = () => setUsuario(null);
+
+  return (
+    <AuthContext.Provider value={{ usuario, registrar, login, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\context\cartContext.jsx ---
+
+import { createContext, useContext, useEffect, useState } from "react";
+import { useProductos } from "./productosContext";
+
+const CartContext = createContext();
+export const useCart = () => useContext(CartContext);
+
+export function CartProvider({ children }) {
+  
+  const { productos } = useProductos();
+
+  const [items, setItems] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("carrito")) || []; }
+    catch { return []; }
+  });
+
+  useEffect(() => {
+    localStorage.setItem("carrito", JSON.stringify(items));
+  }, [items]);
+
+  const addItem = (codigo, cantidad = 1) => {
+    const producto = productos.find((p) => p.codigo === codigo);
+    if (!producto) return { ok: false, error: "Producto no encontrado" };
+
+    const enCarrito = items.find((i) => i.codigo === codigo)?.cantidad || 0;
+    if (enCarrito + cantidad > producto.stock) {
+      return { ok: false, error: `Solo quedan ${producto.stock - enCarrito} unidades disponibles` };
+    }
+
+    setItems((prev) =>
+      prev.some((i) => i.codigo === codigo)
+        ? prev.map((i) => (i.codigo === codigo ? { ...i, cantidad: i.cantidad + cantidad } : i))
+        : [...prev, { codigo, cantidad }]
+    );
+    return { ok: true };
+  };
+
+  const updateQty = (codigo, cantidad) => {
+    const producto = productos.find((p) => p.codigo === codigo);
+    if (cantidad > producto.stock) {
+      return { ok: false, error: `Solo tenemos ${producto.stock} unidades disponibles` };
+    }
+    setItems((prev) =>
+      cantidad < 1
+        ? prev.filter((i) => i.codigo !== codigo)
+        : prev.map((i) => (i.codigo === codigo ? { ...i, cantidad } : i))
+    );
+    return { ok: true };
+  };
+
+  const removeItem = (codigo) => setItems((prev) => prev.filter((i) => i.codigo !== codigo));
+  const clearCart = () => setItems([]);
+
+  const totalItems = items.reduce((s, i) => s + i.cantidad, 0);
+  const totalPrecio = items.reduce((s, i) => {
+    const p = productos.find((x) => x.codigo === i.codigo);
+    return s + (p ? p.precio * i.cantidad : 0);
+  }, 0);
+
+  return (
+    <CartContext.Provider value={{ items, addItem, updateQty, removeItem, clearCart, totalItems, totalPrecio }}>
+      {children}
+    </CartContext.Provider>
+  );
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\context\productosContext.jsx ---
+
+import { createContext, useContext, useEffect, useState } from "react";
+import { productos as iniciales } from "../data/stockProductos";
+
+const ProductosContext = createContext();
+export const useProductos = () => useContext(ProductosContext);
+
+const clave = "productos";
+
+const cargar = () => {
+  try {
+    const guardados = JSON.parse(localStorage.getItem(clave));
+    if (Array.isArray(guardados) && guardados.length) return guardados;
+  } catch { }
+  return iniciales.map((p) => ({ ...p, limite: p.limite ?? Math.max(p.stock, 20) }));
+};
+
+export function ProductosProvider({ children }) {
+  const [productos, setProductos] = useState(cargar);
+
+  useEffect(() => {
+    localStorage.setItem(clave, JSON.stringify(productos));
+  }, [productos]);
+
+  const crearProducto = (producto) => {
+    if (productos.some((p) => p.codigo === producto.codigo)) {
+      return { ok: false, error: "Ya existe un producto con ese cÃ³digo" };
+    }
+    setProductos((prev) => [...prev, producto]);
+    return { ok: true };
+  };
+
+  const editarProducto = (codigo, cambios) =>
+    setProductos((prev) => prev.map((p) => (p.codigo === codigo ? { ...p, ...cambios } : p)));
+
+  const eliminarProducto = (codigo) =>
+    setProductos((prev) => prev.filter((p) => p.codigo !== codigo));
+
+  const descontarStock = (lineas) =>
+    setProductos((prev) =>
+      prev.map((p) => {
+        const linea = lineas.find((l) => l.codigo === p.codigo);
+        return linea ? { ...p, stock: Math.max(0, p.stock - linea.cantidad) } : p;
+      })
+    );
+
+  return (
+    <ProductosContext.Provider
+      value={{ productos, crearProducto, editarProducto, eliminarProducto, descontarStock }}
+    >
+      {children}
+    </ProductosContext.Provider>
+  );
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\data\pedidos.jsx ---
+
+const clave = "pedidos";
+
+const leer = () =>{
+    try{
+        return JSON.parse(localStorage.getItem(clave)) || [];
+    }
+    catch{
+        return [];
+    }
+};
+
+const guardar = (lista) => localStorage.setItem(clave, JSON.stringify(lista));
+
+export const listarPedidos = () => leer();
+
+export const obtenerPedido = (numero) => leer().find((p) => p.numero === numero);
+
+export const crearPedido = (datos) => {
+  const pedidos = leer();
+  const numero = `${new Date().getFullYear()}${String(pedidos.length + 1).padStart(4, "0")}`;
+  const nuevo = { numero, fecha: new Date().toISOString(), ...datos };
+  guardar([...pedidos, nuevo]);
+  return nuevo;
+};
+
+export const actualizarPedido = (numero, cambios) =>
+    guardar(leer().map((p) => (p.numero === numero ? {...p, ...cambios } : p)));
+
+export const eliminarPedido = (numero) =>
+    guardar(leer().filter((p) => (p.numero !== numero)));
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\data\regiones.jsx ---
+
+export const regiones = [
+  { nombre: "RegiÃ³n Metropolitana de Santiago", comunas: ["Santiago", "Providencia", "Las Condes", "Ã‘uÃ±oa", "MaipÃº", "Cerrillos"] },
+  { nombre: "RegiÃ³n de ValparaÃ­so", comunas: ["ValparaÃ­so", "ViÃ±a del Mar", "QuilpuÃ©"] },
+  { nombre: "RegiÃ³n del BiobÃ­o", comunas: ["ConcepciÃ³n", "Talcahuano", "Los Ãngeles"] },
+];
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\data\stockProductos.jsx ---
+
+console.log("Stock funcionando");
+
+export const productos = [
+    {
+        codigo : "TC001",
+        nombre : "Torta Cuadrada de Chocolate",
+        precio : 45000,
+        imagen : "/img/TC001.png",
+        categoria : "Tortas Cuadradas",
+        descripcion : "Deliciosa torta de chocolate con capas de ganache y un toque de avellanas. Personalizable con mensajes especiales.",
+        stock : 10
+    },
+    {
+        codigo : "TC002",
+        nombre : "Torta Cuadrada de Frutas",
+        precio : 50000,
+        imagen : "/img/TC002.png",
+        categoria : "Tortas Cuadradas",
+        descripcion: "Una mezcla de frutas frescas y crema chantilly sobre un suave bizcocho de vainilla, ideal para celebraciones..",    
+        stock : 15
+    },
+    {
+        codigo : "TT001",
+        nombre : "Torta Circular de Vainilla",
+        precio : 40000,
+        imagen : "/img/TT001.png",
+        categoria : "Tortas Circulares",
+        descripcion: "Bizcocho de vainilla clÃ¡sico relleno con crema pastelera y cubierto con un glaseado dulce, perfecto para cualquier ocasiÃ³n.",
+        stock : 8
+    },   
+    {
+        codigo : "TT002",
+        nombre : "Torta Circular de Manjar",
+        precio : 42000,
+        imagen : "/img/TT002.png",
+        categoria : "Postres Circulares",
+        descripcion: "Torta tradicional chilena con manjar y nueces, un deleite para los amantes de los sabores dulces y clÃ¡sicos.",
+        stock : 20
+    },
+    {
+        codigo : "PI001",
+        nombre : "Mousse de Chocolate",
+        precio : 5000,
+        imagen : "/img/PI001.png",
+        categoria : "Postres Individuales",
+        descripcion : "Postre individual cremoso y suave, hecho con chocolate de alta calidad, ideal para los amantes del chocolate.",
+        stock : 25
+    },
+    {
+        codigo : "PI002",
+        nombre: "Tiramisu Clasico",
+        precio : 5500,
+        imagen : "/img/PI002.png",
+        categoria : "Postres Individuales",
+        descripcion : " Un postre italiano individual con capas de cafÃ©, mascarpone y cacao, perfecto para finalizar cualquier comida.",
+        stock : 30
+    },
+    {
+        codigo : "PSA001",
+        nombre : "Torta sin azucar de Naranja",
+        precio : 48000,
+        imagen : "/img/PSA001.png",
+        categoria : "Productos sin Azucar",
+        descripcion : "Torta ligera y deliciosa, endulzada naturalmente, ideal para quienes buscan opciones mÃ¡s saludables.",
+        stock : 12
+    },
+    {
+        codigo : "PSA002",
+        nombre : "Cheesecake sin azucar",
+        precio : 47000,
+        imagen : "/img/PSA002.png",
+        categoria : "Productos sin Azucar",
+        descripcion : "Suave y cremoso, este cheesecake es una opciÃ³n perfecta para disfrutar sin culpa.",
+        stock : 18
+    },
+    {
+        codigo : "PT001",
+        nombre : "Empanada de Manzana",
+        precio : 3000,
+        imagen : "/img/PT001.png",
+        categoria : "Pasteleria Tradicional",
+        descripcion : "PastelerÃ­a tradicional rellena de manzanas especiadas, perfecta para un dulce desayuno o merienda.",
+        stock : 40
+    },
+    {
+        codigo : "PT002",
+        nombre : "Tarta de Santiago",
+        precio : 6000,
+        imagen : "/img/PT002.png",
+        categoria : "Pasteleria Tradicional",
+        descripcion : " Tradicional tarta espaÃ±ola hecha con almendras, azÃºcar, y huevos, una delicia para los amantes de los postres clÃ¡sicos.",
+        stock : 22
+    },
+    {
+        codigo : "PG001",
+        nombre : "Brownie sin gluten",
+        precio : 4000,
+        imagen : "/img/PG001.png",
+        categoria : "Productos sin Gluten",
+        descripcion : "Rico y denso, este brownie es perfecto para quienes necesitan evitar el gluten sin sacrificar el sabor",
+        stock : 35
+    },
+    {
+        codigo : "PG002",
+        nombre : "Pan sin gluten",
+        precio : 3500,
+        imagen : "/img/PG002.png",
+        categoria : "Productos sin Gluten",
+        descripcion : "Suave y esponjoso, ideal para sÃ¡ndwiches o para acompaÃ±ar cualquier comida.",
+        stock : 28
+    },
+    {
+        codigo : "PV001",
+        nombre : "Torta Vegana de Chocolate",
+        precio : 50000,
+        imagen : "/img/PV001.png",
+        categoria : "Productos Veganos",
+        descripcion : "Torta de chocolate hÃºmeda y deliciosa, hecha sin productos de origen animal, perfecta para veganos.",
+        stock : 14
+    },
+    {
+        codigo : "PV002",
+        nombre : "Galletas Veganas de Avena",
+        precio : 4500,
+        imagen : "/img/PV002.png",
+        categoria : "Productos Veganos",
+        descripcion : "Crujientes y sabrosas, estas galletas son una excelente opciÃ³n para un snack saludable y vegano.",
+        stock : 50
+    },
+    {
+        codigo : "TE001",
+        nombre : "Torta Especial de CumpleaÃ±os",
+        precio : 55000,
+        imagen : "/img/TE001.png",
+        categoria : "Tortas Especiales",
+        descripcion : "DiseÃ±ada especialmente para celebraciones, personalizable con decoraciones y mensajes Ãºnicos",
+        stock : 10
+    },
+    {
+        codigo : "TE002",
+        nombre : "Torta Especial de Bodas",
+        precio : 60000,
+        imagen : "/img/TE002.png",
+        categoria : "Tortas Especiales",
+        descripcion : "Elegante y deliciosa, esta torta estÃ¡ diseÃ±ada para ser el centro de atenciÃ³n en cualquier boda.",
+        stock : 5
+    }
+]
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\blogs\blog.jsx ---
+
+function BlogHistoria() {
+    return (
+        <article className="card shadow-sm mb-5">
+            <div className="card-body p-4 p-md-5">
+                <div className="row align-items-center">
+                    <div className="col-lg-7 mb-4 mb-lg-0">
+                        <span className="badge bg-secondary mb-2">BLOG #1</span>
+                        <h2 className="mb-3">Nuestra historia</h2>
+                        <p className="text-muted">
+                            Bienvenidos al blog de <strong>PastelerÃ­a Mil Sabores</strong>. En este espacio queremos compartir detalles de nuestra historia, cÃ³mo se generÃ³ todo y quÃ© nos motivÃ³ a trabajar en serio con los pasteles.
+                        </p>
+                        <hr />
+                        <p className="fw-bold text-dark">
+                            Descubre cÃ³mo un pequeÃ±o cuaderno de recetas familiares se transformÃ³ en la pastelerÃ­a favorita de tu barrio.
+                        </p>
+                        <p>
+                            Nuestra historia no abarca tanto tiempo, pero es inspiradora al ver cÃ³mo todo se transformÃ³ tan rÃ¡pido en una pastelerÃ­a de renombre. Como ya se sabe, somos 3 dueÃ±os, y todo comenzÃ³ con la motivaciÃ³n de hacer realidad lo que escribÃ­amos en nuestros cuadernos, presentando nuestros productos solamente a conocidos.
+                        </p>
+                        <p>
+                            Lo que era solo momentÃ¡neo, con el tiempo se convirtiÃ³ en algo mÃ¡gico. Nos propusimos cumplir el sueÃ±o de crear esta pastelerÃ­a y con perseverancia se logrÃ³. Nos esforzamos demasiado sabiendo la competencia que hay en este mercado, y con el tiempo, el boca a boca hizo que nuestros productos sonaran mucho mÃ¡s.
+                        </p>
+                        <p>
+                            Ahora con esta pÃ¡gina buscamos llegar a mÃ¡s gente para poder contentarlos cada dÃ­a. Estamos muy agradecidos con quienes nos apoyan; sepan que todo lo que hacemos es con cariÃ±o.
+                        </p>
+                    </div>
+                    <div className="col-lg-5 text-center">
+                        <img src="\img\pastel.felipe.tres.jpg" className="img-fluid shadow rounded" alt="Historia de Mil Sabores"/>
+                    </div>
+                </div>
+            </div>
+        </article>
+    );
+}
+
+function BlogCuriosidades() {
+    return (
+        <article className="card shadow-sm mb-5">
+            <div className="card-body p-4 p-md-5">
+                <div className="text-center mb-5">
+                    <span className="badge bg-secondary mb-2">BLOG #2</span>
+                    <h2>Curiosidades de nuestros clientes</h2>
+                    <p className="text-muted">
+                        AquÃ­ te contaremos curiosidades dando un enfoque a las preguntas generales que nos hacen en el dÃ­a a dÃ­a. Queremos darles el gusto de responderlas, ya que nos sentimos eternamente agradecidos.
+                    </p>
+                </div>
+                
+                <div className="row mb-5 align-items-center">
+                    <div className="col-md-8 order-2 order-md-1 mt-3 mt-md-0">
+                        <h4>Pregunta 1#: Â¿Nuestros productos son en verdad caseros?</h4>
+                        <p>
+                            <strong>RESPUESTA:</strong> Obviamente que nuestros productos son caseros y deliciosos, causando una gran felicidad a todos nuestros clientes. Tratamos de que sean lo mÃ¡s artesanales posibles para que se sienta esa dulzura que tanto nos caracteriza.
+                        </p>
+                    </div>
+                    <div className="col-md-4 order-1 order-md-2 text-center">
+                        <img src="/img/pastel.felipe.jpg" className="img-fluid shadow-sm rounded" style={{ maxHeight: '300px' }} alt="Pastel casero"/>
+                    </div>
+                </div>
+                
+                <hr className="mb-5" />
+                
+                <div className="row align-items-center">
+                    <div className="col-md-4 text-center mb-3 mb-md-0">
+                        <img src="/img/pastel.felipe.dos.jpg" className="img-fluid shadow-sm rounded" alt="Pastel Guinness"/>
+                    </div>
+                    <div className="col-md-8">
+                        <h4>
+                            Pregunta 2#: Â¿Somos la mejor reposterÃ­a del mundo por nuestro RÃ©cord Guinness?
+                        </h4>
+                        <p>
+                            <strong>RESPUESTA:</strong> En este caso, depende mucho a la persona que le preguntes. Â¡OjalÃ¡ lo fuÃ©ramos! Hay pastelerÃ­as que pueden cumplir con eso; nosotros, con demostrar nuestro esfuerzo y carisma en cada pastel, nos sentimos contentos de darles las mejores experiencias gastronÃ³micas. Por eso nos esforzamos a diario.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </article>
+    );
+}
+
+function Blog() {
+    return (
+        <main className="container mt-5 mb-5">
+            <div className="text-center mb-5">
+                <h1>El Rincon Dulce</h1>
+                <p className="lead text-muted">Historias, curiosidades y mucho sabor.</p>
+            </div>
+
+            <BlogHistoria />
+            <BlogCuriosidades />
+
+        </main>
+    );
+}
+
+export default Blog;
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\blogs\blog.module.css ---
+
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\blogs\blog.test.jsx ---
+
+// @vitest-environment jsdom
+
+import { render } from '@testing-library/react';
+import { describe, it, expect } from 'vitest';
+import '@testing-library/jest-dom/vitest';
+import Blog from './blog.jsx'; 
+
+describe('Componente Blog', () => {
+    it('renderiza la vista de Blog sin errores', () => {
+        render(<Blog />);
+        expect(document.body).toBeInTheDocument();
+    });
+});
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\carrito\carrito.jsx ---
+
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Cart3, CartX, ArrowLeft, ListUl, Receipt, Trash, CreditCard, X } from "react-bootstrap-icons";
+import { useProductos } from "../../context/productosContext";
+import Alerta from "../../components/alert/alert";
+import { useCart } from "../../context/cartContext";
+
+function Carrito() {
+  const { productos } = useProductos();
+  const { items, updateQty, removeItem, clearCart, totalItems, totalPrecio } = useCart();
+  const [mensaje, setMensaje] = useState(null);
+
+  const lineas = items.map((item) => ({
+    ...productos.find((p) => p.codigo === item.codigo),
+    cantidad: item.cantidad,
+  }));
+
+  const cambiarCantidad = (codigo, nuevaCantidad) => {
+    const r = updateQty(codigo, nuevaCantidad);
+    if (!r.ok) setMensaje({ texto: r.error, tipo: "danger" });
+  };
+
+  const vaciar = () => {
+    if (window.confirm("Â¿EstÃ¡s seguro de que quieres vaciar el carrito?")) {
+      clearCart();
+      setMensaje({ texto: "Carrito vaciado correctamente", tipo: "info" });
+    }
+  };
+
+
+  return (
+    <main className="container my-5">
+      <h1 className="display-4 text-chocolate"><Cart3 /> Carrito de Compras</h1>
+      <hr />
+
+      <Alerta mensaje={mensaje?.texto} tipo={mensaje?.tipo} onCerrar={() => setMensaje(null)} />
+
+      {lineas.length === 0 ? (
+        <div className="text-center py-5">
+          <CartX size={64} className="text-muted" />
+          <h3 className="mt-3 text-chocolate">Tu carrito estÃ¡ vacÃ­o</h3>
+          <p className="text-secondary">Â¡Explora nuestros productos y aÃ±ade tus favoritos!</p>
+          <Link to="/productos" className="btn btn-chocolate mt-3"><ArrowLeft /> Ver Productos</Link>
+        </div>
+      ) : (
+        <div className="row">
+          <div className="col-lg-8 mb-4">
+            <div className="card shadow-sm">
+              <div className="card-body">
+                <h5 className="card-title text-chocolate"><ListUl /> Productos seleccionados</h5>
+
+                {lineas.map((p) => (
+                  <div key={p.codigo} className="row align-items-center py-3 border-bottom">
+                    <div className="col-3 col-md-2">
+                      <img src={p.imagen} alt={p.nombre} className="img-fluid rounded" />
+                    </div>
+                    <div className="col-9 col-md-4">
+                      <h6 className="mb-1">{p.nombre}</h6>
+                      <small className="text-muted">{p.categoria}</small>
+                    </div>
+                    <div className="col-4 col-md-2 text-center">
+                      ${p.precio.toLocaleString("es-CL")}
+                    </div>
+                    <div className="col-4 col-md-2 d-flex align-items-center justify-content-center gap-2">
+                      <button className="btn btn-sm btn-outline-secondary"
+                        onClick={() => cambiarCantidad(p.codigo, p.cantidad - 1)}>âˆ’</button>
+                      <span>{p.cantidad}</span>
+                      <button className="btn btn-sm btn-outline-secondary"
+                        onClick={() => cambiarCantidad(p.codigo, p.cantidad + 1)}>+</button>
+                    </div>
+                    <div className="col-4 col-md-2 text-end">
+                      ${(p.precio * p.cantidad).toLocaleString("es-CL")}
+                      <button className="btn btn-sm btn-outline-danger ms-2" onClick={() => removeItem(p.codigo)}>
+                        <X />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="col-lg-4">
+            <div className="card shadow-sm">
+              <div className="card-body">
+                <h5 className="card-title text-chocolate"><Receipt /> Resumen de Compra</h5>
+                <hr />
+                <div className="d-flex justify-content-between">
+                  <span>Productos ({totalItems})</span>
+                  <span>${totalPrecio.toLocaleString("es-CL")}</span>
+                </div>
+                <div className="d-flex justify-content-between mt-2">
+                  <span>EnvÃ­o</span>
+                  <span className="text-success">Gratis</span>
+                </div>
+                <hr />
+                <div className="d-flex justify-content-between fs-5">
+                  <span>Total</span>
+                  <strong>${totalPrecio.toLocaleString("es-CL")}</strong>
+                </div>
+                <hr />
+                <div className="d-grid gap-2">
+                  <button className="btn btn-outline-danger" onClick={vaciar}><Trash /> Vaciar Carrito</button>
+                  <Link to="/checkout" className="btn btn-chocolate">
+                    <CreditCard /> Finalizar compra
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </main>
+  );
+}
+
+export default Carrito;
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\carrito\carrito.test.jsx ---
+
+// @vitest-environment jsdom
+import { render, screen, fireEvent } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { expect, test, vi } from "vitest";
+import Carrito from "./carrito.jsx";
+
+vi.mock('../../context/productosContext', () => ({
+    useProductos: () => ({
+        productos: [{ codigo: 'P1', nombre: 'Torta Tres Leches', categoria: 'Tortas', precio: 15000, imagen: 'foto.jpg' }]
+    })
+}));
+
+vi.mock('../../context/cartContext', () => ({
+    useCart: () => ({
+        items: [{ codigo: 'P1', cantidad: 1 }],
+        updateQty: () => ({ ok: true }),
+        removeItem: () => { },
+        clearCart: () => { },
+        totalItems: 1,
+        totalPrecio: 15000
+    })
+}));
+
+test('Probando interacciÃ³n con un pedido del carrito', () => {
+    render(
+        <MemoryRouter>
+            <Carrito />
+        </MemoryRouter>
+    );
+
+    const nombreProducto = screen.getByText("Torta Tres Leches");
+    expect(nombreProducto).toBeDefined();
+
+    const botonSumar = screen.getByText("+");
+    fireEvent.click(botonSumar);
+
+    const precios = screen.getAllByText("$15.000");
+    expect(precios[0]).toBeDefined();
+});
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\checkout\checkout.jsx ---
+
+import { useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useProductos } from "../../context/productosContext";
+import { regiones } from "../../data/regiones";
+import { crearPedido } from "../../data/pedidos";
+import { useCart } from "../../context/cartContext";
+import { useAuth } from "../../context/authContext";
+import CampoFormulario from "../../components/campo-formulario/campoFormulario";
+import TablaPedido from "../../components/tabla-pedido/tablaPedido";
+import estilos from "./checkout.module.css";
+
+
+function Checkout() {
+  const { items, totalPrecio, clearCart } = useCart();
+  const { usuario } = useAuth();
+  const navigate = useNavigate();
+  const { productos, descontarStock } = useProductos();
+  const pagoRealizado = useRef(false);
+
+  const [form, setForm] = useState({
+    nombre: usuario?.nombre || "",
+    apellidos: usuario?.apellidos || "",
+    correo: usuario?.email || "",
+    calle: "",
+    depto: "",
+    region: regiones[0].nombre,
+    comuna: regiones[0].comunas[0],
+    indicaciones: "",
+  });
+
+  const [errores, setErrores] = useState({});
+
+  const lineas = items.map((item) => ({
+    ...productos.find((p) => p.codigo === item.codigo),
+    cantidad: item.cantidad,
+  }))
+
+  const comunasDeLaRegion = regiones.find((r) => r.nombre === form.region).comunas;
+
+  const cambiar = (e) => setForm({ ...form, [e.target.name]: e.target.value })
+
+  const cambiarRegion = (e) => {
+    const region = regiones.find((r) => r.nombre === e.target.value);
+    setForm({ ...form, region: region.nombre, comuna: region.comunas[0] });
+  };
+
+
+  const validar = () => {
+    const e = {};
+    if (!form.nombre.trim()) e.nombre = "Ingresa tu nombre";
+    if (!form.apellidos.trim()) e.apellidos = "Ingresa tus apellidos";
+    if (!/^\S+@\S+\.\S+$/.test(form.correo)) e.correo = "Ingresa un correo vÃ¡lido";
+    if (!form.calle.trim()) e.calle = "Ingresa la calle";
+    return e;
+  };
+
+  const pagar = (e) => {
+    e.preventDefault();
+    const errs = validar();
+    setErrores(errs);
+    if (Object.keys(errs).length > 0) return;
+
+    const pagoOk = Math.random() < 0.8;
+
+    const pedido = crearPedido({
+      cliente: { nombre: form.nombre, apellidos: form.apellidos, correo: form.correo },
+      direccion: {
+        calle: form.calle,
+        depto: form.depto,
+        region: form.region,
+        comuna: form.comuna,
+        indicaciones: form.indicaciones,
+      },
+      lineas,
+      total: totalPrecio,
+      estado: pagoOk ? "pagado" : "rechazado",
+      estadoEnvio: pagoOk ? "Pendiente" : "Cancelado",
+    });
+
+    if (pagoOk) {
+      descontarStock(lineas);
+      pagoRealizado.current = true;
+      clearCart();
+    }
+    navigate(`/pedido/${pedido.numero}`);
+  };
+
+  if (lineas.length === 0) {
+    return (
+      <main className="container text-center my-5">
+        <h2>Tu carrito estÃ¡ vacÃ­o</h2>
+        <Link to="/productos" className="btn btn-chocolate mt-3">Ver Productos</Link>
+      </main>
+    );
+  }
+
+  return (
+    <main className="container my-5">
+      <form className={estilos.formulario} onSubmit={pagar} noValidate>
+        <h1 className={estilos.titulo}>Checkout</h1>
+        <p className="text-secondary">Revisa tu pedido y completa tus datos.</p>
+
+        <TablaPedido lineas={lineas} total={totalPrecio} etiquetaTotal="Total a pagar" />
+
+        <h2 className={estilos.seccion}>InformaciÃ³n del cliente</h2>
+        <div className="row">
+          <div className="col-md-6">
+            <CampoFormulario etiqueta="Nombre" nombre="nombre" requerido
+              value={form.nombre} onChange={cambiar} error={errores.nombre} />
+          </div>
+          <div className="col-md-6">
+            <CampoFormulario etiqueta="Apellidos" nombre="apellidos" requerido
+              value={form.apellidos} onChange={cambiar} error={errores.apellidos} />
+          </div>
+        </div>
+        <CampoFormulario etiqueta="Correo" nombre="correo" type="email" requerido
+          value={form.correo} onChange={cambiar} error={errores.correo} />
+
+        <h2 className={estilos.seccion}>DirecciÃ³n de entrega</h2>
+        <div className="row">
+          <div className="col-md-8">
+            <CampoFormulario etiqueta="Calle" nombre="calle" requerido
+              value={form.calle} onChange={cambiar} error={errores.calle} />
+          </div>
+          <div className="col-md-4">
+            <CampoFormulario etiqueta="Departamento (opcional)" nombre="depto"
+              placeholder="Ej: 603" value={form.depto} onChange={cambiar} />
+          </div>
+        </div>
+        <div className="row">
+          <div className="col-md-6">
+            <CampoFormulario etiqueta="RegiÃ³n" nombre="region" requerido>
+              <select id="region" name="region" className="form-select"
+                value={form.region} onChange={cambiarRegion}>
+                {regiones.map((r) => <option key={r.nombre}>{r.nombre}</option>)}
+              </select>
+            </CampoFormulario>
+          </div>
+          <div className="col-md-6">
+            <CampoFormulario etiqueta="Comuna" nombre="comuna" requerido>
+              <select id="comuna" name="comuna" className="form-select"
+                value={form.comuna} onChange={cambiar}>
+                {comunasDeLaRegion.map((c) => <option key={c}>{c}</option>)}
+              </select>
+            </CampoFormulario>
+          </div>
+        </div>
+        <CampoFormulario etiqueta="Indicaciones para la entrega (opcional)" nombre="indicaciones">
+          <textarea id="indicaciones" name="indicaciones" className="form-control" rows="3"
+            placeholder="Ej: entre calles, color del edificio, no tiene timbre"
+            value={form.indicaciones} onChange={cambiar} />
+        </CampoFormulario>
+
+        <div className={estilos.acciones}>
+          <Link to="/carrito" className="btn btn-outline-success">Volver al carrito</Link>
+          <button type="submit" className="btn btn-chocolate btn-lg">
+            Pagar ahora ${totalPrecio.toLocaleString("es-CL")}
+          </button>
+        </div>
+      </form>
+    </main>
+  );
+}
+
+export default Checkout;
+
+
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\checkout\checkout.module.css ---
+
+.formulario {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 28px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-top: 4px solid var(--color-acento);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.titulo {
+  margin-bottom: 4px;
+}
+
+.seccion {
+  font-size: 1.3rem;
+  margin: 28px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--color-acento);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\checkout\checkout.test.jsx ---
+
+// @vitest-environment jsdom
+import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { expect, test, vi } from "vitest";
+import Checkout from "./checkout.jsx";
+
+vi.mock('../../context/cartContext', () => {
+    return {
+        useCart: () => {
+            return {
+                items: [{ codigo: 'P1', cantidad: 1 }],
+                totalPrecio: 15000,
+                clearCart: () => { }
+            };
+        }
+    };
+});
+
+vi.mock('../../context/authContext', () => {
+    return {
+        useAuth: () => {
+            return {
+                usuario: { nombre: 'Juan', apellidos: 'PÃ©rez', email: 'juan@test.com' }
+            };
+        }
+    };
+});
+
+vi.mock('../../context/productosContext', () => {
+    return {
+        useProductos: () => {
+            return {
+                productos: [{ codigo: 'P1', nombre: 'Torta Tres Leches', precio: 15000 }],
+                descontarStock: () => { }
+            };
+        }
+    };
+});
+
+vi.mock('../../data/regiones', () => {
+    return {
+        regiones: [{ nombre: 'Metropolitana', comunas: ['Santiago'] }]
+    };
+});
+
+vi.mock('../../data/pedidos', () => {
+    return {
+        crearPedido: () => {
+            return { numero: 123 };
+        }
+    };
+});
+
+test('Renderiza la vista de Checkout correctamente', () => {
+    render(
+        <MemoryRouter>
+            <Checkout />
+        </MemoryRouter>
+    );
+
+    const titulo = screen.getByText("Checkout");
+    expect(titulo).toBeDefined();
+
+    const botonPagar = screen.getByRole('button', { name: /Pagar ahora/i });
+    expect(botonPagar).toBeDefined();
+});
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\contacto\contacto.jsx ---
+
+import { useState } from 'react';
+import estilo from './contacto.module.css';
+
+function Contacto() {
+    const [nombre, setNombre] = useState("");
+    const [correo, setCorreo] = useState("");
+    const [mensaje, setMensaje] = useState("");
+
+    function enviarMensaje(e) {
+        e.preventDefault();
+
+        if (nombre.trim() === "") {
+            alert("Por favor, ingrese su nombre completo.");
+            return;
+        }
+
+        if (correo.trim() === "") {
+            alert("Por favor, ingrese su correo.");
+            return;
+        }
+
+        if (mensaje.trim() === "") {
+            alert("Por favor, escriba el mensaje.");
+            return;
+        }
+
+        console.log("Los siguientes datos fueron enviados: ", { nombre, correo, mensaje });
+
+        alert("Â¡Mensaje enviado con Ã©xito!");
+    }
+
+    return (
+        <main className="container mt-4 mb-5">
+            <div className="text-center mb-4">
+                <img src="/img/logo.png" alt="Mil Sabores" />
+            </div>
+
+            <div className="row justify-content-center">
+                <div className="col-md-8">
+                    <div className="card shadow-sm p-4">
+                        <h2 className="mb-4">
+                            CONTACTANOS
+                        </h2>
+                        <form onSubmit={enviarMensaje}>
+                            <div className="row">
+                                <div className="col-12 mb-3">
+                                    <label htmlFor="txtNombre" >
+                                        NOMBRE COMPLETO
+                                    </label>
+                                    <input type="text" id="txtNombre" className="form-control" placeholder="Ej: Neymar Junior" value={nombre} onChange={(e) => setNombre(e.target.value)} required />
+                                </div>
+                                <div className="col-12 mb-3">
+                                    <label htmlFor="txtCorreo">
+                                        CORREO
+                                    </label>
+                                    <input type="email" id="txtCorreo" className="form-control" placeholder="Ej: NeymarJunior10@duocuc.cl" value={correo} onChange={(e) => setCorreo(e.target.value)} required />
+                                </div>
+                                <div className="col-12 mb-3">
+                                    <label htmlFor="txtMensaje">
+                                        MENSAJE
+                                    </label>
+                                    <textarea id="txtMensaje" className="form-control" rows="5" placeholder="ESCRIBA EL MENSAJE...." value={mensaje} onChange={(e) => setMensaje(e.target.value)} required></textarea>
+                                </div>
+                            </div>
+                            <div className="mt-4">
+                                <button type="button" onClick={enviarMensaje} className={`btn ${estilo.botonCafe}`}>
+                                    ENVIAR MENSAJE
+                                </button>   
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </main>
+    );
+}
+
+export default Contacto;
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\contacto\contacto.module.css ---
+
+.botonCafe {
+    background-color: #8B4513 !important;
+    color: white !important;
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\contacto\contacto.test.jsx ---
+
+// @vitest-environment jsdom
+import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { expect, test } from "vitest";
+import Contacto from "./contacto.jsx"; 
+
+test('Probando el input de nombre en Contacto', () => {
+    render(
+        <MemoryRouter>
+            <Contacto />
+        </MemoryRouter>
+    );
+
+    const inputNombre = screen.getByLabelText(/Nombre/i);
+    
+    fireEvent.change(inputNombre, { target: { value: "Pedrito" } });
+    
+    expect(inputNombre.value).toBe("Pedrito");
+});
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\detalle-producto\detalleProducto.jsx ---
+
+import { useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { useProductos } from "../../context/productosContext";
+import { useCart } from "../../context/cartContext";
+import { ArrowLeft, Cart3, CartPlus } from "react-bootstrap-icons";
+import Alerta from "../../components/alert/alert";
+
+
+function DetalleProducto() {
+    const { productos } = useProductos();
+    const { codigo } = useParams();
+    const { addItem } = useCart();
+    const [cantidad, setCantidad] = useState(1);
+    const [mensaje, setMensaje] = useState(null);
+    const producto = productos.find((p) => p.codigo === codigo);
+
+    if (!producto) {
+        return (
+            <div className="container text-center mt-5">
+                <div className="alert alert-danger" role="alert">
+                    <h4>Producto no encontrado</h4>
+                    <p>El producto con el cÃ³digo {codigo} no existe.</p>
+                </div>
+            </div>
+        );
+    }
+
+    const agotado = producto.stock === 0;
+    const agregar = () => {
+        const resultado = addItem(producto.codigo, cantidad);
+        if (resultado.ok) {
+            setMensaje({ texto: `${cantidad} x "${producto.nombre}" aÃ±adido al carrito`, tipo: "success" });
+        } else {
+            setMensaje({ texto: resultado.error, tipo: "danger" });
+        }
+    };
+
+    const cambiarCantidad = (e) => {
+        const valor = parseInt(e.target.value);
+        if (valor >= 1 && valor <= producto.stock) {
+            setCantidad(valor);
+        }
+    };
+
+    return (
+        <main className="container mt-5">
+            <div className="row">
+                <div className="col-md-6">
+                    <img src={producto.imagen} alt={producto.nombre} className="img-fluid" />
+                </div>
+
+                <div className="col-md-6">
+                    <h1>{producto.nombre}</h1>
+
+                    <div className="my-4">
+                        <span className="display-6">
+                            ${producto.precio.toLocaleString("es-CL")}
+                        </span>
+                    </div>
+
+                    <div className="mb-4">
+                        <h5>Descripcion</h5>
+                        <p>{producto.descripcion}</p>
+                    </div>
+
+                    <div className="mb-4 d-flex align-items-center gap-3">
+                        <span className="fw-bold">Stock disponible:</span>
+                        <span className={`badge ${agotado ? "bg-danger" : "bg-success"}`}>
+                            {agotado ? "Agotado" : `${producto.stock} unidades`}
+                        </span>
+                    </div>
+
+                    <div className="d-flex gap-3 align-items-center">
+                        <input
+                            type="number"
+                            className="form-control text-center"
+                            style={{ width: "150px" }}
+                            value={cantidad}
+                            min="1"
+                            max={producto.stock}
+                            disabled={agotado}
+                            onChange={cambiarCantidad}
+                        />
+                        <button
+                            className="btn btn-chocolate btn-lg flex-grow-1"
+                            disabled={agotado}
+                            onClick={agregar}
+                        >
+                            <CartPlus /> {agotado ? "Agotado" : "AÃ±adir al Carrito"}
+                        </button>
+                    </div>
+
+                    <Alerta mensaje={mensaje?.texto} tipo={mensaje?.tipo} onCerrar={() => setMensaje(null)} />
+
+                    <hr className="my-4" />
+
+                    <div className="d-flex gap-3">
+                        <Link to="/productos" className="btn btn-online-primary">
+                            <ArrowLeft />Volver a Productos
+                        </Link>
+                        <Link to="/carrito" className="btn btn-online-primary">
+                            <Cart3 />Ver Carrito
+                        </Link>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    );
+}
+export default DetalleProducto;
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\detalle-producto\detalleProducto.test.jsx ---
+
+// @vitest-environment jsdom
+import { render, screen } from "@testing-library/react";
+import { MemoryRouter, Routes, Route } from "react-router-dom";
+import { expect, test, vi } from "vitest";
+import DetalleProducto from "./detalleProducto.jsx";
+
+
+vi.mock('../../context/productosContext', () => {
+    return {
+        useProductos: () => {
+            return {
+                productos: [{ codigo: 'P1', nombre: 'Torta Tres Leches', precio: 15000, stock: 10, imagen: 'foto.jpg' }]
+            };
+        }
+    };
+});
+
+vi.mock('../../context/cartContext', () => {
+    return {
+        useCart: () => {
+            return {
+                addItem: () => { return { ok: true }; }
+            };
+        }
+    };
+});
+
+test('Renderiza la vista del detalle del producto', () => {
+    render(
+        <MemoryRouter initialEntries={["/producto/P1"]}>
+            <Routes>
+                <Route path="/producto/:codigo" element={<DetalleProducto />} />
+            </Routes>
+        </MemoryRouter>
+    );
+
+    const nombreProducto = screen.getByText("Torta Tres Leches");
+    expect(nombreProducto).toBeDefined();
+
+    const botonAnadir = screen.getByRole('button', { name: /AÃ±adir al Carrito/i });
+    expect(botonAnadir).toBeDefined();
+});
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\home-admin\homeAdmin.jsx ---
+
+import { useState, useEffect } from 'react';
+import styles from './homeAdmin.module.css';
+import Stock from '../Stock-admin/stock';
+import PedidosAdmin from '../pedidos-admin/pedidosAdmin';
+
+function HomeAdmin() {
+  const [seccion, setSeccion] = useState('panel');
+
+  useEffect(() => {
+    document.title = 'Panel de ADMINISTRADOR';
+    console.log('Panel de administraciÃ³n cargado correctamente.');
+  }, []);
+
+  return (
+    <div className={`container-fluid min-vh-100 ${styles.marco_principal}`}>
+      <div className="row min-vh-100">
+        <div className={`col-md-3 col-lg-2 ${styles.linea_vertical_menu} bg-white p-3 d-flex flex-column justify-content-between`}>
+          <div>
+            <div className="h5 fw-bold">Mil Sabores</div>
+
+            <hr className={styles.linea_menu} />
+            <div className="nav flex-column nav-pills">
+              <button
+                type="button"
+                className={`nav-link text-start ${seccion === 'panel' ? 'active' : 'text-dark'}`}
+                onClick={() => setSeccion('panel')}
+              >
+                Panel
+              </button>
+              <button
+                type="button"
+                className={`nav-link text-start ${seccion === 'pedidos' ? 'active' : 'text-dark'}`}
+                onClick={() => setSeccion('pedidos')}
+              >
+                Orden
+              </button>
+              <button
+                type="button"
+                className={`nav-link text-start ${seccion === 'stock' ? 'active' : 'text-dark'}`}
+                onClick={() => setSeccion('stock')}
+              >
+                Inventario
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <hr className={styles.linea_menu} />
+
+            <div className="fw-bold small text-dark ps-2">Perfil</div>
+          </div>
+        </div>
+
+        <div className="col-md-9 col-lg-10 p-0 d-flex flex-column">
+
+          {seccion === 'panel' && (
+            <>
+              <div className={`card border-0 rounded-0 flex-fill ${styles.linea_horizontal_panel} bg-transparent`}>
+                <div className="card-header bg-transparent border-0 d-flex justify-content-between align-items-center pt-4 px-4">
+                  <h1 className="h3 fw-bold mb-0">Â¡HOLA ADMINISTRADOR!</h1>
+                  <span className="h5 mb-0">ðŸ””</span>
+                </div>
+                <div className="card-body"></div>
+              </div>
+
+              <div className="card border-0 rounded-0 flex-fill bg-transparent">
+                <div className="card-body"></div>
+              </div>
+            </>
+          )}
+
+          {seccion === 'pedidos' && <PedidosAdmin />}
+
+          {seccion === 'stock' && <Stock />}
+
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default HomeAdmin;
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\home-admin\homeAdmin.module.css ---
+
+.Titulo_Administrador{
+   display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.marco_principal {
+  border: 2px solid #555;
+}
+
+
+.linea_vertical_menu {
+  border-right: 1px solid #777;
+}
+
+
+.llinea_horizontal_panel {
+  border-bottom: 1px solid #777;
+}
+
+
+.linea-menu {
+  border: 0;
+  border-top: 1px solid #aaa;
+  margin: 15px 0;
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\inicio\inicio.jsx ---
+
+import { Link } from "react-router-dom";
+import { Card } from "react-bootstrap";
+import { useProductos } from "../../context/productosContext";
+import TarjetaProducto from "../../components/tarjeta-producto/tarjetaProducto";
+import estilos from "./inicio.module.css";
+
+const secciones = [
+  {
+    titulo: "Curiosidades de la pastelerÃ­a #1",
+    texto:
+      "Descubra cÃ³mo participamos en el RÃ©cord Guinness en 1995 por la torta mÃ¡s grande del mundo, lo que posicionÃ³ nuestra pastelerÃ­a entre las mejores del mundo.",
+    ruta: "/blogs",
+    boton: "Ir a blogs",
+  },
+  {
+    titulo: "Curiosidades de la pastelerÃ­a #2",
+    texto:
+      "Conozca el origen de nuestra reconocida torta de chocolate y por quÃ© nuestros clientes siguen eligiÃ©ndola a pesar de llevar 50 aÃ±os en el menÃº.",
+    ruta: "/blogs",
+    boton: "Ir a blogs",
+  },
+  {
+    titulo: "Sobre nosotros",
+    texto:
+      "Llevamos 50 aÃ±os en este rubro. Han habido muchos cambios, pero nuestra identidad sigue intacta: cada producto se hace con especial atenciÃ³n para nuestros consumidores, lo que nos distingue de la competencia y nos llevÃ³ a ser reconocidos mundialmente.",
+    ruta: "/nosotros",
+    boton: "Conoce mÃ¡s sobre nosotros",
+  },
+];
+
+
+function Inicio() {
+  const { productos } = useProductos();
+  const mostrarProductos = productos.slice(0, 4);
+
+  return (
+    <main className="container py-4">
+      <div className="card mb-5">
+        <div className="row g-0 align-items-center">
+          <div className="col-lg-6">
+            <img
+              src="/img/img_pasteleria.png"
+              className={`img-fluid ${estilos.imagenPortada}`}
+              alt="PastelerÃ­a Mil Sabores"
+            />
+          </div>
+
+          <div className="col-lg-6">
+            <div className="card-body">
+              <h5 className="card-title">Bienvenido a Mil Sabores</h5>
+              <p className="card-text">
+                Descubre una amplia variedad de productos de alta calidad y sabores Ãºnicos.
+                Nuestra tienda online posee una extensa variedad de productos que seguramente serÃ¡n de su agrado.
+              </p>
+              <div className={estilos.botones}>
+                <Link to="/productos" className="btn btn-outline-success">Ver Productos</Link>
+                <Link to="/contacto" className="btn btn-outline-success">Â¡ContÃ¡ctanos!</Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 className={estilos.tituloSeccion}>Productos destacados</h2>
+      <div className="row mb-5">
+        {mostrarProductos.map((producto) => (
+          <TarjetaProducto key={producto.codigo} producto={producto} />
+        ))}
+      </div>
+
+      <div className="row">
+        {secciones.map((s) => (
+          <div key={s.titulo} className="col-md-4 mb-4">
+            <Card className={estilos.tarjetaInfo}>
+              <Card.Body className={estilos.cuerpoInfo}>
+                <Card.Title>{s.titulo}</Card.Title>
+                <Card.Text>{s.texto}</Card.Text>
+                <Link to={s.ruta} className="btn btn-outline-success mt-auto">
+                  {s.boton}
+                </Link>
+              </Card.Body>
+            </Card>
+          </div>
+        ))}
+      </div>
+    </main>
+  );
+}
+
+export default Inicio;
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\inicio\inicio.module.css ---
+
+.imagenPortada {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.375rem 0 0 0.375rem;
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tituloSeccion {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.tituloSeccion::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 4px;
+  margin: 12px auto 0;
+  border-radius: 2px;
+  background-color: var(--color-acento);
+}
+
+.tarjetaInfo {
+  height: 100%;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-top: 4px solid var(--color-acento);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.cuerpoInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 991px) {
+  .imagenPortada {
+    border-radius: 0.375rem 0.375rem 0 0;
+  }
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\inicio\inicio.test.jsx ---
+
+// @vitest-environment jsdom
+import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { expect, test, vi } from "vitest";
+import Inicio from "./inicio.jsx";
+
+vi.mock('../../context/productosContext', () => {
+    return {
+        useProductos: () => {
+            return {
+                productos: [{ codigo: 'P1', nombre: 'Torta', precio: 15000, imagen: 'foto.jpg' }]
+            };
+        }
+    };
+});
+
+vi.mock('../../components/tarjeta-producto/tarjetaProducto', () => {
+    return {
+        default: () => <div>Tarjeta de producto simulada</div>
+    };
+});
+
+test('Renderiza la vista de Inicio correctamente', () => {
+    render(
+        <MemoryRouter>
+            <Inicio />
+        </MemoryRouter>
+    );
+
+    const tituloBienvenida = screen.getByText("Bienvenido a Mil Sabores");
+    expect(tituloBienvenida).toBeDefined();
+
+    const tituloNosotros = screen.getByText("Sobre nosotros");
+    expect(tituloNosotros).toBeDefined();
+
+    const botonProductos = screen.getByRole('link', { name: /Ver Productos/i });
+    expect(botonProductos).toBeDefined();
+});
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\inicio-sesion\inicioSesion.jsx ---
+
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import Navbar from '../../components/navbar/navbar';
+import './inicioSesion.module.css';
+
+const KEY_STORAGE = 'login_storage';
+const ADMIN_USUARIO = 'admin';
+const ADMIN_PASSWORD = 'admin1998';
+
+function InicioSesion() {
+  const [correo, setCorreo] = useState('');
+  const [password, setPassword] = useState('');
+  const navigate = useNavigate();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (correo === '') {
+      alert('El Correo no puede estar vacio');
+      return;
+    } else if (password === '') {
+      alert('La contraseÃ±a no puede estar vacia');
+      return;
+    }
+
+    if (correo !== ADMIN_USUARIO || password !== ADMIN_PASSWORD) {
+      alert('Usuario o contraseÃ±a incorrectos');
+      return;
+    }
+
+    localStorage.setItem(KEY_STORAGE, JSON.stringify({ correo: correo, admin: true }));
+
+    navigate('/home-admin');
+  };
+
+  return (
+    <>
+      <Navbar />
+
+      <main className="container mt-4 mb-5">
+        <div className="row justify-content-center">
+          <div className="col-md-8">
+            <div className="card shadow-sm">
+              <div className="card-body p-4 mb-4">
+                <img src="/img/logo.png" alt="Logo" className="logo_img d-block mx-auto mb-3" />
+                <h2 className="Titulo_formulario text-center mb-4">PASTELERIA MIL SABORES</h2>
+
+                <form onSubmit={handleSubmit}>
+                  <div className="mb-3">
+                    <label id="lblCorreo" htmlFor="correo" className="form_label">
+                      Correo electronico
+                    </label>
+                    <input
+                      id="correo"
+                      className="form-control"
+                      type="text"
+                      placeholder="Ej: AntonioQuinto@duocuc.cl"
+                      value={correo}
+                      onChange={(e) => setCorreo(e.target.value)}
+                    />
+                  </div>
+
+                  <div className="mb-3">
+                    <label id="lblPassword" htmlFor="password" className="form-label">
+                      ContraseÃ±a
+                    </label>
+                    <input
+                      id="password"
+                      className="form-control"
+                      type="password"
+                      placeholder="Ej: 123456789"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                    />
+                    <br />
+                    <div className="d-grid">
+                      <button className="btn btn-dark btn-lg" type="submit">
+                        INICIAR SESION
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </>
+  );
+}
+
+export default InicioSesion;
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\inicio-sesion\inicioSesion.module.css ---
+
+.carrito{
+  width: 25px;
+  height: auto;
+
+}
+
+.logo{
+  width: 75px;
+  height: auto;
+  padding: 5xp;
+
+}
+
+.Titulo_formulario {
+  text-align: end ;
+
+}
+
+.card-body {
+  text-align: end ;
+
+}
+
+.logo_img {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 250px; 
+    margin-bottom: 30px; 
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\inicio-sesion\inicioSesion.test.jsx ---
+
+// @vitest-environment jsdom
+import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { expect, test, vi } from "vitest";
+import InicioSesion from "./inicioSesion.jsx";
+
+vi.mock('../../components/navbar/navbar', () => {
+    return {
+        default: () => <div>Navbar Simulado</div>
+    };
+});
+
+test('Renderiza la vista de Inicio de Sesion correctamente', () => {
+    render(
+        <MemoryRouter>
+            <InicioSesion />
+        </MemoryRouter>
+    );
+
+    const titulo = screen.getByText("PASTELERIA MIL SABORES");
+    expect(titulo).toBeDefined();
+    const botonLogin = screen.getByRole('button', { name: /INICIAR SESION/i });
+    expect(botonLogin).toBeDefined();
+});
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\nosotros\nosotros.jsx ---
+
+
+
+function Nosotros() {
+  return (
+    <main className="container mt-5 mb-5">
+
+      <div className="row mb-5">
+        <div className="col-lg-6 mb-4 mb-lg-0">
+          <section className="card shadow-sm h-100 border-0">
+            <div className="card-body p-4 p-md-5">
+              <h1 className="titulo1 mb-4">Nuestra Historia: Celebrando 50 aÃ±os dando sabores</h1>
+              <p>
+                Bienvenidos a <strong>Pasteleria Mil Sabores!</strong> Nuestra pasteleria empezo desde cero fue todo una idea al principio y con el tiempo esa idea crecio y se convirtio en algo grande dando felicidad a cada uno de nuestros clientes.
+              </p>
+              <p>
+                Hoy estamos celebrando nuestro aniversario numero 50 y queremos agradecer dando una mejora en nuestra pagina web para que nuestros clientes sientan nuestro cariÃ±o entendiendo como nos sentimos con ellos.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <div className="col-lg-6">
+          <section className="card shadow-sm h-100 border-0">
+            <div className="card-body p-4 p-md-5">
+              <h1 className="segundo_titulo mb-4">Sobre nuestra pasteleria</h1>
+              <p>
+                Llevamos 50 aÃ±os en este rubro, partiendo desde una pequeÃ±a pasteleria con apenas 3 sabores, pero con mucho tiempo, dedicacion y sabores salimos adelante.
+              </p>
+              <p>
+                Sobre todo gracias a los fieles clientes que siguen confiando en la pasteleria, y que permiten que sigamos creciendo en todas las areas disponibles y mejorando nuestros queridisimos sabores!
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div className="row mb-5">
+        <div className="col-12">
+          <section className="card shadow-sm border-0">
+            <div className="card-body p-4 p-md-5 text-center">
+              <h2 className="mb-4">Convenio Duoc UC</h2>
+              <p>
+                En el marco de nuestro <strong>50Â° aniversario</strong>, nos llena de orgullo anunciar nuestra alianza con Duoc UC. Como muestra de agradecimiento por el constante apoyo que la instituciÃ³n y su comunidad han brindado a nuestro emprendimiento, queremos celebrar junto a ustedes.
+              </p>
+              <strong>
+                Todos los estudiantes de Duoc UC que se registren con su correo institucional recibirÃ¡n de regalo una torta totalmente gratis en el dÃ­a de su cumpleaÃ±os. Â¡Es nuestra manera de devolverles el cariÃ±o!
+              </strong>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section className="equipo_desarrolladores text-center mt-5 pt-4">
+        <h2 className="mb-5">Equipo de Desarrolladores</h2>
+        <div className="row justify-content-center">
+
+          <div className="col-md-4 mb-4">
+            <div className="card shadow-sm border-0 h-100 py-4">
+              <div className="card-body">
+                <i className="bi bi-layout-text-window-reverse fs-1 text-secondary mb-3 d-block"></i>
+                <h3 className="h5 fw-bold">Alexis Silva</h3>
+                <p>
+                  Encargado de la estructura HTML y diseÃ±o de las vistas: Home, Productos, Detalles Productos, Carrito Compras, Iniciar Sesion.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="col-md-4 mb-4">
+            <div className="card shadow-sm border-0 h-100 py-4">
+              <div className="card-body">
+                <i className="bi bi-window-sidebar fs-1 text-secondary mb-3 d-block"></i>
+                <h3 className="h5 fw-bold">Felipe Yefi</h3>
+                <p>
+                  Encargado de la estructura HTML y diseÃ±o de las vistas: Registro Usuario, Nosotros, Blogs, Contactos.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="col-md-4 mb-4">
+            <div className="card shadow-sm border-0 h-100 py-4">
+              <div className="card-body">
+                <i className="bi bi-gear-fill fs-1 text-secondary mb-3 d-block"></i>
+                <h3 className="h5 fw-bold">Joaquin Rodriguez</h3>
+                <p>
+                  Encargado de la estructura HTML y diseÃ±o de las vistas: Home Administrativo, Nuevo Producto/Editar Producto, Usuarios, Nuevo Usuarios/Editar Usuarios.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export default Nosotros;
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\nosotros\nosotros.module.css ---
+
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\nosotros\nosotros.test.jsx ---
+
+// @vitest-environment jsdom
+
+import { render, screen } from "@testing-library/react"
+import { MemoryRouter } from "react-router-dom"
+import Nosotros from "./nosotros.jsx"
+import { expect, test, vi } from "vitest"
+
+vi.mock('../../context/authContext', () => ({
+    useAuth: () => ({ usuario: null, logout: () => {} })
+}));
+
+test('Renderiza el tÃ­tulo principal de la vista Nosotros', () => {
+    render(
+        <MemoryRouter>
+            <Nosotros />
+        </MemoryRouter>
+    )
+    
+    const tituloPrincipal = screen.getByText(/Nuestra Historia/i);
+    
+    expect(tituloPrincipal).toBeDefined();
+})
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\pedido\resultadoPago.jsx ---
+
+import { useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { CheckCircle, XCircle } from "react-bootstrap-icons";
+import { obtenerPedido } from "../../data/pedidos";
+import TablaPedido from "../../components/tabla-pedido/tablaPedido";
+import Alerta from "../../components/alert/alert";
+import estilos from "./resultadoPago.module.css";
+
+function ResultadoPago() {
+  const { numero } = useParams();
+  const [mensaje, setMensaje] = useState(null);
+  const pedido = obtenerPedido(numero);
+
+  if (!pedido) {
+    return (
+      <main className="container text-center my-5">
+        <div className="alert alert-danger">No existe el pedido #{numero}.</div>
+        <Link to="/productos" className="btn btn-outline-success">Ir a Productos</Link>
+      </main>
+    );
+  }
+
+  const exito = pedido.estado === "pagado";
+  const { cliente, direccion } = pedido;
+
+  return (
+    <main className="container my-5">
+      <section className={estilos.tarjeta}>
+        <h1 className={exito ? estilos.tituloExito : estilos.tituloError}>
+          {exito ? <CheckCircle /> : <XCircle />}{" "}
+          {exito
+            ? `Se ha realizado la compra. Nro #${pedido.numero}`
+            : `No se pudo realizar el pago. Nro #${pedido.numero}`}
+        </h1>
+
+        <Alerta mensaje={mensaje} tipo="success" onCerrar={() => setMensaje(null)} />
+
+        {!exito && (
+          <div className="text-center my-3">
+            <Link to="/checkout" className="btn btn-chocolate btn-lg">
+              Volver a realizar el pago
+            </Link>
+          </div>
+        )}
+
+        <h2 className={estilos.seccion}>Cliente</h2>
+        <p className={estilos.dato}>{cliente.nombre} {cliente.apellidos} Â· {cliente.correo}</p>
+
+        <h2 className={estilos.seccion}>DirecciÃ³n de entrega</h2>
+        <p className={estilos.dato}>
+          {direccion.calle}{direccion.depto && `, Depto ${direccion.depto}`}<br />
+          {direccion.comuna}, {direccion.region}
+          {direccion.indicaciones && <><br />Indicaciones: {direccion.indicaciones}</>}
+        </p>
+
+        <TablaPedido
+          lineas={pedido.lineas}
+          total={pedido.total}
+          etiquetaTotal={exito ? "Total pagado" : "Total a pagar"}
+        />
+
+        {exito && (
+          <div className={estilos.acciones}>
+            <button className="btn btn-outline-danger" onClick={() => window.print()}>
+              Imprimir boleta en PDF
+            </button>
+            <button className="btn btn-outline-success"
+              onClick={() => setMensaje(`Boleta enviada a ${cliente.correo}`)}>
+              Enviar boleta por email
+            </button>
+            <Link to="/productos" className="btn btn-chocolate">Seguir comprando</Link>
+          </div>
+        )}
+      </section>
+    </main>
+  );
+}
+
+export default ResultadoPago;
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\pedido\resultadoPago.module.css ---
+
+.tarjeta {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 28px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tituloExito,
+.tituloError {
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+}
+
+.tituloExito { color: var(--color-acento-oscuro); }
+.tituloError { color: #b3261e; }
+
+.seccion {
+  font-size: 1.2rem;
+  margin: 20px 0 8px;
+}
+
+.dato {
+  margin: 0;
+  color: var(--color-marron-oscuro);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\pedidos-admin\pedidosAdmin.jsx ---
+
+import { useState } from "react";
+import { listarPedidos, actualizarPedido } from "../../data/pedidos";
+import estilos from "./pedidosAdmin.module.css";
+
+const ESTADOS = ["Pendiente", "En PreparaciÃ³n", "Entregado", "Cancelado"];
+const POR_PAGINA = 8;
+
+function PedidosAdmin() {
+  const [pedidos, setPedidos] = useState(listarPedidos);
+  const [pagina, setPagina] = useState(1);
+
+  const ordenados = [...pedidos].reverse(); 
+  const totalPaginas = Math.max(1, Math.ceil(ordenados.length / POR_PAGINA));
+  const visibles = ordenados.slice((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA);
+
+  const cambiarEstado = (numero, estadoEnvio) => {
+    actualizarPedido(numero, { estadoEnvio });
+    setPedidos(listarPedidos()); 
+  };
+
+  return (
+    <div className="d-flex flex-column flex-fill bg-light">
+      <div className={estilos.encabezado}>
+        <h1 className="h3 mb-0">PEDIDOS</h1>
+        <span className="h4 mb-0">ðŸ””</span>
+      </div>
+
+      <div className="p-4">
+        {pedidos.length === 0 ? (
+          <p className="text-center">AÃºn no hay pedidos.</p>
+        ) : (
+          <div className={`table-responsive ${estilos.contenedorTabla}`}>
+            <table className="table table-sm table-striped mb-0 text-center align-middle">
+              <thead className="table-light">
+                <tr>
+                  <th>ID Pedido</th>
+                  <th>CÃ³d. Producto</th>
+                  <th>Pastel / Producto</th>
+                  <th>Cliente</th>
+                  <th>Estado</th>
+                  <th>Monto</th>
+                </tr>
+              </thead>
+              <tbody>
+                {visibles.map((p) => (
+                  <tr key={p.numero}>
+                    <td>#{p.numero}</td>
+                    <td>
+                      {p.lineas.map((l) => <div key={l.codigo}><code>{l.codigo}</code></div>)}
+                    </td>
+                    <td>
+                      {p.lineas.map((l) => <div key={l.codigo}>{l.nombre} x{l.cantidad}</div>)}
+                    </td>
+                    <td>{p.cliente.nombre} {p.cliente.apellidos}</td>
+                    <td>
+                      <select
+                        className="form-select form-select-sm"
+                        value={p.estadoEnvio ?? "Pendiente"}
+                        onChange={(e) => cambiarEstado(p.numero, e.target.value)}
+                      >
+                        {ESTADOS.map((e) => <option key={e}>{e}</option>)}
+                      </select>
+                    </td>
+                    <td>${p.total.toLocaleString("es-CL")}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {totalPaginas > 1 && (
+          <ul className="pagination pagination-sm justify-content-center mt-4">
+            {Array.from({ length: totalPaginas }, (_, i) => (
+              <li key={i} className={`page-item ${pagina === i + 1 ? "active" : ""}`}>
+                <button className="page-link" onClick={() => setPagina(i + 1)}>{i + 1}</button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default PedidosAdmin;
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\pedidos-admin\pedidosAdmin.module.css ---
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  background-color: white;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.contenedorTabla {
+  background-color: white;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\productos\productos.jsx ---
+
+import { useState } from "react";
+import { useProductos } from "../../context/productosContext";
+import TarjetaProducto from "../../components/tarjeta-producto/tarjetaProducto";
+import estilos from "./productos.module.css";
+
+
+
+function Productos() {
+  const { productos } = useProductos();
+
+  const categorias = [...new Set(productos.map((p) => p.categoria))];
+
+
+  const [categoria, setCategoria] = useState("Todas");
+  const [precioMax, setPrecioMax] = useState("");
+
+  const filtrados = productos.filter(
+    (p) =>
+      (categoria === "Todas" || p.categoria === categoria) &&
+      (precioMax === "" || p.precio <= Number(precioMax))
+  );
+
+  return (
+    <main className="container my-5">
+      <h1 className={estilos.titulo}>Productos</h1>
+
+      <div className={estilos.categorias}>
+        <button
+          className={`${estilos.categoria} ${categoria === "Todas" ? estilos.activa : ""}`}
+          onClick={() => setCategoria("Todas")}
+        >
+          <span className={estilos.nombreCategoria}>Todas</span>
+        </button>
+
+        {categorias.map((cat) => {
+          const imagen = productos.find((p) => p.categoria === cat).imagen;
+          return (
+            <button
+              key={cat}
+              className={`${estilos.categoria} ${categoria === cat ? estilos.activa : ""}`}
+              onClick={() => setCategoria(cat)}
+            >
+              <img src={imagen} alt={cat} className={estilos.imagenCategoria} />
+              <span className={estilos.nombreCategoria}>{cat}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className={estilos.barraFiltros}>
+        <h2 className={estilos.subtitulo}>
+          {categoria} <small>({filtrados.length})</small>
+        </h2>
+
+        <label className={estilos.filtroPrecio}>
+          Precio mÃ¡ximo
+          <input
+            type="number"
+            className="form-control"
+            placeholder="Ej: 30000"
+            min="0"
+            value={precioMax}
+            onChange={(e) => setPrecioMax(e.target.value)}
+          />
+        </label>
+      </div>
+
+      {filtrados.length === 0 ? (
+        <p className={estilos.vacio}>No hay productos con esos filtros.</p>
+      ) : (
+        <div className="row">
+          {filtrados.map((producto) => (
+            <TarjetaProducto key={producto.codigo} producto={producto} />
+          ))}
+        </div>
+      )}
+    </main>
+  );
+}
+
+export default Productos;
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\productos\productos.module.css ---
+
+.titulo {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.categorias {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.categoria {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 130px;
+  min-height: 130px;
+  padding: 10px;
+  background-color: var(--color-superficie);
+  border: 2px solid var(--color-borde);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+
+.activa {
+  background-color: var(--color-acento);
+  border-color: var(--color-acento-oscuro);
+}
+
+.imagenCategoria {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.nombreCategoria {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--color-marron-oscuro);
+}
+
+.barraFiltros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--color-acento);
+}
+
+.subtitulo {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.subtitulo small {
+  font-family: 'Lato', sans-serif;
+  font-size: 1rem;
+  color: var(--color-chocolate);
+}
+
+.filtroPrecio {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-chocolate);
+}
+
+.vacio {
+  text-align: center;
+  padding: 40px 0;
+  color: var(--color-chocolate);
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\productos\productos.test.jsx ---
+
+// @vitest-environment jsdom
+import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { expect, test, vi } from "vitest";
+import Productos from "./productos.jsx";
+import '@testing-library/jest-dom/vitest';
+
+
+vi.mock('../../context/productosContext', () => {
+    return {
+        useProductos: () => {
+            return {
+                productos: [
+                    { codigo: 'P1', nombre: 'Torta de Chocolate', categoria: 'Tortas', precio: 15000, imagen: 'foto.jpg' }
+                ]
+            };
+        }
+    };
+});
+
+vi.mock('../../components/tarjeta-producto/tarjetaProducto', () => {
+    return {
+        default: () => <div>Tarjeta de producto simulada</div>
+    };
+});
+
+test('Renderiza la vista de Productos correctamente', () => {
+    render(
+        <MemoryRouter>
+            <Productos />
+        </MemoryRouter>
+    );
+
+    const titulo = screen.getByText("Productos");
+    expect(titulo).toBeDefined();
+
+const elementosTodas = screen.getAllByText(/Todas/i);
+
+expect(elementosTodas[0]).toBeInTheDocument();
+
+    const botonTortas = screen.getByText("Tortas");
+    expect(botonTortas).toBeDefined();
+
+    const filtroPrecio = screen.getByText(/Precio mÃ¡ximo/i);
+    expect(filtroPrecio).toBeDefined();
+});
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\registro-usuario\registroUsuario.jsx ---
+
+import { useState } from 'react';
+import Navbar from '../../components/navbar/navbar';
+import estilos from './registroUsuario.module.css';
+
+function RegistroUsuario() {
+    const [nombre, setNombre] = useState("");
+    const [apellido, setApellido] = useState("");
+    const [fechaNacimiento, setFechaNacimiento] = useState("");
+    const [correo, setCorreo] = useState("");
+    const [password, setPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
+    const [region, setRegion] = useState("");
+    const [comuna, setComuna] = useState("");
+
+    function registrar(e) {
+        e.preventDefault();
+
+        if (nombre.trim() === "") {
+            alert("Por favor, ingrese su nombre.");
+            return;
+        }
+
+        if (apellido.trim() === "") {
+            alert("Por favor, ingrese su apellido.");
+            return;
+        }
+
+        if (fechaNacimiento === "") {
+            alert("Por favor, ingrese su fecha de nacimiento.");
+            return;
+        }
+
+        if (correo.trim() === "") {
+            alert("Por favor, ingrese su correo electronico.");
+            return;
+        }
+
+        if (password.trim() === "") {
+            alert("Por favor, ingrese una contraseÃ±a.");
+            return;
+        }
+
+        if (confirmPassword.trim() === "") {
+            alert("Por favor, confirme su contraseÃ±a.");
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            alert("Las contraseÃ±as no coinciden.");
+            return;
+        }
+
+        if (region === "") {
+            alert("Por favor, seleccione una region.");
+            return;
+        }
+
+        if (comuna === "") {
+            alert("Por favor, seleccione una comuna.");
+            return;
+        }
+
+        const datosUsuario = { nombre, apellido, fechaNacimiento, correo, password, region, comuna };
+        
+        console.log("Los siguientes datos fueron guardados: ", datosUsuario);
+
+        if (correo.toLowerCase().endsWith("@duocuc.cl")) {
+            alert("Â¡Registro hecho con Ã©xito! ðŸŽ‰\n\nComo estudiante de Duoc UC, tienes derecho a una TORTA GRATIS en tu cumpleaÃ±os.");
+        } else {
+            alert("Â¡Registro hecho con Ã©xito!");
+        }
+    }
+
+    return (
+        <>
+            <Navbar />
+
+            <main className="container mt-4 mb-5">
+                <div className="text-center mb-4">
+                    <img src="/img/logo.png" alt="Mil Sabores" />
+                </div>
+
+                <div className="row justify-content-center">
+                    <div className="col-md-10">
+                        <div className="card shadow-sm p-4">
+
+                            <h2 className="mb-4">
+                                SE PARTE DE NUESTROS SABORES
+                            </h2>
+
+                            <form>
+                                <div className="row">
+                                    <div className="col-md-6 mb-3">
+                                        <label htmlFor="txtNombre">Nombre:</label>
+                                        <input type="text" id="txtNombre" className="form-control" placeholder="Ej: Pedro Antonio" value={nombre} onChange={(e) => setNombre(e.target.value)} required />
+                                    </div>
+
+                                    <div className="col-md-6 mb-3">
+                                        <label htmlFor="txtApellido">Apellido:</label>
+                                        <input type="text" id="txtApellido" className="form-control" placeholder="Ej: Santos Quintos" value={apellido} onChange={(e) => setApellido(e.target.value)} required />
+                                    </div>
+
+                                    <div className="col-md-6 mb-3">
+                                        <label htmlFor="txtFechaNacimiento">Fecha de Nacimiento:</label>
+                                        <input type="date" id="txtFechaNacimiento" className="form-control" value={fechaNacimiento} onChange={(e) => setFechaNacimiento(e.target.value)} required />
+                                    </div>
+
+                                    <div className="col-md-6 mb-3">
+                                        <label htmlFor="txtCorreo">Correo Electronico:</label>
+                                        <input type="email" id="txtCorreo" className="form-control" placeholder="Ej: AntonioQuinto@duocuc.cl" value={correo} onChange={(e) => setCorreo(e.target.value)} required />
+                                    </div>
+
+                                    <div className="col-md-6 mb-3">
+                                        <label htmlFor="txtPassword">ContraseÃ±a:</label>
+                                        <input type="password" id="txtPassword" className="form-control" placeholder="Ingrese su ContraseÃ±a" value={password} onChange={(e) => setPassword(e.target.value)} required />
+                                    </div>
+
+                                    <div className="col-md-6 mb-3">
+                                        <label htmlFor="txtConfirmPassword">Confirme ContraseÃ±a:</label>
+                                        <input type="password" id="txtConfirmPassword" className="form-control" placeholder="Ingrese su ContraseÃ±a de nuevo" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
+                                    </div>
+
+                                    <div className="col-md-6 mb-3">
+                                        <label htmlFor="selRegion">Region:</label>
+                                        <select id="selRegion" className="form-select" value={region} onChange={(e) => setRegion(e.target.value)} required>
+                                            <option value="">Seleccione la region...</option>
+                                            <option value="RM">RegiÃ³n Metropolitana</option>
+                                        </select>
+                                    </div>
+
+                                    <div className="col-md-6 mb-3">
+                                        <label htmlFor="selComuna">Comuna:</label>
+                                        <select id="selComuna" className="form-select" value={comuna} onChange={(e) => setComuna(e.target.value)} required>
+                                            <option value="">Seleccione la comuna...</option>
+                                            <option value="san_ramon">San RamÃ³n</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div className="mt-4">
+                                    <button type="button" onClick={registrar} className={`btn ${estilos.botonCafe}`}>
+                                        REGISTRARSE
+                                    </button>
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </>
+    );
+}
+
+export default RegistroUsuario;
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\registro-usuario\registroUsuario.module.css ---
+
+.botonCafe {
+    background-color: #8B4513 !important; 
+    color: white !important;
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\registro-usuario\registroUsuario.test.jsx ---
+
+// @vitest-environment jsdom
+
+import { fireEvent, render, screen } from "@testing-library/react"
+import { MemoryRouter } from "react-router-dom"
+import RegistroUsuario from "./registroUsuario.jsx"
+import { expect, test, vi } from "vitest"
+
+vi.mock('../../context/authContext', () => {
+    return {
+        useAuth: () => {
+            return { usuario: null, logout: () => { } };
+        }
+    };
+});
+
+test('Probando el input de nombre en Registro', () => {
+    render(
+        <MemoryRouter>
+            <RegistroUsuario />
+        </MemoryRouter>
+    )
+
+    const inputNombre = screen.getByPlaceholderText("Ej: Pedro Antonio");
+
+    fireEvent.change(inputNombre, { target: { value: "Felipe" } });
+
+    expect(inputNombre.value).toBe("Felipe");
+})
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\Stock-admin\stock.jsx ---
+
+import { useState } from "react";
+import { useProductos } from "../../context/productosContext";
+import estilos from "./stock.module.css";
+
+function nivelDe(porcentaje) {
+  if (porcentaje === 0) return "agotado";
+  if (porcentaje <= 25) return "bajo";
+  if (porcentaje <= 60) return "medio";
+  return "alto";
+}
+
+function Stock() {
+  const { productos } = useProductos();
+  const [busqueda, setBusqueda] = useState("");
+
+  const totalStock = productos.reduce((suma, p) => suma + p.stock, 0);
+  const totalLimite = productos.reduce((suma, p) => suma + p.limite, 0);
+
+  const visibles = productos.filter((p) =>
+    p.nombre.toLowerCase().includes(busqueda.toLowerCase())
+  );
+
+  return (
+    <div className="flex-fill">
+      <div className={estilos.encabezado}>
+        <h1 className="h3 mb-0">ðŸ§ Stock de la pastelerÃ­a</h1>
+        <span className="h4 mb-0">ðŸ””</span>
+      </div>
+
+      <div className="p-4">
+        <div className={estilos.resumen}>
+          <div className={estilos.resumenNumero}>{totalStock}</div>
+          <div>
+            productos en stock de {totalLimite} de capacidad
+            <br />
+            <small>{productos.length} tipos de productos</small>
+          </div>
+        </div>
+
+        <input
+          type="text"
+          className={`form-control mb-4 ${estilos.buscador}`}
+          placeholder="Buscar un producto..."
+          value={busqueda}
+          onChange={(e) => setBusqueda(e.target.value)}
+        />
+
+        <div className="row g-3">
+          {visibles.map((p) => {
+            const porcentaje = Math.min(100, (p.stock / p.limite) * 100);
+            return (
+              <div className="col-sm-6 col-lg-4 col-xl-3" key={p.codigo}>
+                <div className={estilos.tarjeta}>
+                  <img src={p.imagen} alt={p.nombre} className={estilos.imagen} />
+                  <div className={estilos.codigo}>{p.codigo}</div>
+                  <div className={estilos.nombre}>{p.nombre}</div>
+                  <progress
+                    className={`${estilos.barra} ${estilos[nivelDe(porcentaje)]}`}
+                    value={p.stock}
+                    max={p.limite}
+                  />
+                  <div className={estilos.cantidad}>
+                    {p.stock === 0 ? "Agotado" : `${p.stock} / ${p.limite} unidades`}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {visibles.length === 0 && (
+          <p className="text-center mt-4">No se encontrÃ³ ningÃºn producto ðŸ¥²</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default Stock;
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\pages\Stock-admin\stock.module.css ---
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  background-color: var(--color-chocolate);
+  color: white;
+}
+
+.encabezado h1 {
+  color: white;
+}
+
+.resumen {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.resumenNumero {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-chocolate);
+}
+
+.buscador {
+  max-width: 440px;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 20px;
+  background-color: white;
+  border: 2px solid var(--color-chocolate);
+  border-radius: 16px;
+}
+
+.imagen {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.codigo {
+  font-size: 0.8rem;
+  color: var(--color-gris-claro);
+  margin-top: 6px;
+}
+
+.nombre {
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-chocolate);
+  min-height: 2.6em;
+  margin-bottom: 12px;
+}
+
+.cantidad {
+  font-weight: 700;
+  margin-top: 8px;
+  color: var(--color-marron-oscuro);
+}
+
+
+.barra {
+  width: 100%;
+  height: 10px;
+  border: none;
+  appearance: none;
+  background-color: #eee;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.barra::-webkit-progress-bar { background-color: #eee; }
+.barra::-webkit-progress-value { background-color: var(--color-barra); }
+.barra::-moz-progress-bar { background-color: var(--color-barra); }
+
+.agotado { --color-barra: #b3261e; }
+.bajo    { --color-barra: #f4b400; }
+.medio   { --color-barra: #f4b400; }
+.alto    { --color-barra: #43a047; }
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\test\setup.js ---
+
+import '@testing-library/jest-dom';
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\App.css ---
+
+/* .counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.hero {
+  position: relative;
+
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+  }
+
+  .base {
+    width: 170px;
+    position: relative;
+    z-index: 0;
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+  }
+
+  .framework {
+    z-index: 1;
+    top: 34px;
+    height: 28px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+      scale(1.4);
+  }
+
+  .vite {
+    z-index: 0;
+    top: 107px;
+    height: 26px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+      scale(0.8);
+  }
+}
+
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+
+  & > div {
+    flex: 1 1 0;
+    padding: 32px;
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 16px;
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+#docs {
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 0;
+
+  .logo {
+    height: 18px;
+  }
+
+  a {
+    color: var(--text-h);
+    font-size: 16px;
+    border-radius: 6px;
+    background: var(--social-bg);
+    display: flex;
+    padding: 6px 12px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: box-shadow 0.3s;
+
+    &:hover {
+      box-shadow: var(--shadow);
+    }
+    .button-icon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+  }
+  &::after {
+    right: 0;
+    border-right-color: var(--border);
+  }
+} */
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\App.jsx ---
+
+import { useState } from 'react'
+import heroImg from './assets/hero.png'
+import reactLogo from './assets/react.svg'
+import viteLogo from './assets/vite.svg'
+import './App.css'
+
+function App() {
+  const [count, setCount] = useState(0)
+
+  return (
+    <>
+      <section id="center">
+        <div className="hero">
+          <img src={heroImg} className="base" width="170" height="179" alt="" />
+          <img src={reactLogo} className="framework" alt="React logo" />
+          <img src={viteLogo} className="vite" alt="Vite logo" />
+        </div>
+        <div>
+          <h1>Get started</h1>
+          <p>
+            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+          </p>
+        </div>
+        <button
+          type="button"
+          className="counter"
+          onClick={() => setCount((count) => count + 1)}
+        >
+          Count is {count}
+        </button>
+      </section>
+
+      <div className="ticks"></div>
+
+      <section id="next-steps">
+        <div id="docs">
+          <svg className="icon" role="presentation" aria-hidden="true">
+            <use href="/icons.svg#documentation-icon"></use>
+          </svg>
+          <h2>Documentation</h2>
+          <p>Your questions, answered</p>
+          <ul>
+            <li>
+              <a href="https://vite.dev/" target="_blank">
+                <img className="logo" src={viteLogo} alt="" />
+                Explore Vite
+              </a>
+            </li>
+            <li>
+              <a href="https://react.dev/" target="_blank">
+                <img className="button-icon" src={reactLogo} alt="" />
+                Learn more
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div id="social">
+          <svg className="icon" role="presentation" aria-hidden="true">
+            <use href="/icons.svg#social-icon"></use>
+          </svg>
+          <h2>Connect with us</h2>
+          <p>Join the Vite community</p>
+          <ul>
+            <li>
+              <a href="https://github.com/vitejs/vite" target="_blank">
+                <svg
+                  className="button-icon"
+                  role="presentation"
+                  aria-hidden="true"
+                >
+                  <use href="/icons.svg#github-icon"></use>
+                </svg>
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href="https://chat.vite.dev/" target="_blank">
+                <svg
+                  className="button-icon"
+                  role="presentation"
+                  aria-hidden="true"
+                >
+                  <use href="/icons.svg#discord-icon"></use>
+                </svg>
+                Discord
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/vite_js" target="_blank">
+                <svg
+                  className="button-icon"
+                  role="presentation"
+                  aria-hidden="true"
+                >
+                  <use href="/icons.svg#x-icon"></use>
+                </svg>
+                X.com
+              </a>
+            </li>
+            <li>
+              <a href="https://bsky.app/profile/vite.dev" target="_blank">
+                <svg
+                  className="button-icon"
+                  role="presentation"
+                  aria-hidden="true"
+                >
+                  <use href="/icons.svg#bluesky-icon"></use>
+                </svg>
+                Bluesky
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <div className="ticks"></div>
+      <section id="spacer"></section>
+    </>
+  )
+}
+
+export default App
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\index.css ---
+
+:root {
+  --color-crema: #FFF9F0;
+  --color-superficie: #FBEFE2;
+  --color-acento: #A8D8C0;
+  --color-acento-oscuro: #5FA386;
+  --color-durazno: #FFD3B5;
+  --color-chocolate: #7A5645;
+  --color-marron-oscuro: #4E3B33;
+  --color-gris-claro: #B0BEC5;
+  --color-borde: rgba(122, 86, 69, 0.2);
+}
+
+html, body {
+  background-color: var(--color-crema);
+  font-family: 'Lato', sans-serif;
+  font-size: 16px;
+  color: var(--color-marron-oscuro);
+}
+
+h1, h2, h3, h4, h5, .card-title {
+  font-family: 'Pacifico', cursive;
+  font-weight: bold;
+  color: var(--color-marron-oscuro);
+}
+
+/* Utilidades de color usadas en las pÃ¡ginas */
+.text-chocolate { color: var(--color-chocolate); }
+.text-marron-oscuro { color: var(--color-marron-oscuro); }
+
+.btn-chocolate {
+  background-color: var(--color-chocolate);
+  border-color: var(--color-chocolate);
+  color: white;
+}
+.btn-chocolate:hover {
+  background-color: var(--color-marron-oscuro);
+  border-color: var(--color-marron-oscuro);
+  color: white;
+}
+
+.btn-outline-success {
+  border-color: var(--color-chocolate);
+  color: var(--color-chocolate);
+}
+.btn-outline-success:hover {
+  background-color: var(--color-chocolate);
+  border-color: var(--color-chocolate);
+  color: white;
+}
+
+.btn-dark {
+  background-color: var(--color-chocolate);
+  color: white;
+  border: none;
+}
+.btn-dark:hover {
+  background-color: var(--color-marron-oscuro);
+  color: white;
+}
+
+.badge {
+  background-color: var(--color-durazno) !important;
+  color: var(--color-marron-oscuro);
+  font-size: 11px;
+  padding: 3px 7px;
+  border-radius: 50%;
+}
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\main.jsx ---
+
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import {RouterProvider} from 'react-router-dom';
+import {routes} from './routes.jsx';
+import 'bootstrap/dist/css/bootstrap.min.css'
+import './index.css'
+import { CartProvider } from './context/cartContext.jsx';
+import { AuthProvider } from './context/authContext.jsx';
+import { ProductosProvider } from './context/productosContext.jsx';
+
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <ProductosProvider>
+      <CartProvider>
+      <AuthProvider>
+        <RouterProvider router={routes}/>
+      </AuthProvider>
+    </CartProvider>
+    </ProductosProvider>
+  </StrictMode>,
+)
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\src\routes.jsx ---
+
+import { createBrowserRouter } from "react-router-dom";
+import Layout from "./components/layout";
+import Inicio from "./pages/inicio/inicio";
+import Carrito from "./pages/carrito/carrito";
+import Nosotros from "./pages/nosotros/nosotros";
+import Productos from "./pages/productos/productos";
+import Blog from "./pages/blogs/blog";
+import DetalleProducto from "./pages/detalle-producto/detalleProducto";
+import InicioSesion from "./pages/inicio-sesion/inicioSesion";
+import RegistroUsuario from "./pages/registro-usuario/registroUsuario";
+import HomeAdmin from "./pages/home-admin/homeAdmin";
+import Contacto from "./pages/contacto/contacto";
+import Checkout from "./pages/checkout/checkout";
+import ResultadoPago from "./pages/pedido/resultadoPago";
+
+export const routes = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      { path: "/blogs", element: <Blog /> },
+      { path: "/carrito", element: <Carrito /> },
+      { path: "/checkout", element: <Checkout/> },
+      { path: "/contacto", element: <Contacto/> },
+      { path: "/detalle-producto/:codigo", element: <DetalleProducto /> },
+      { path: "/", element: <Inicio /> },
+      { path: "/nosotros", element: <Nosotros /> },
+      { path: "/productos", element: <Productos /> },
+      { path: "/pedido/:numero", element: <ResultadoPago /> }
+    ],
+  },
+      { path: "/inicio-sesion", element: <InicioSesion /> },
+      { path: "/home-admin", element: <HomeAdmin/> },
+      { path: "/registro-usuario", element: <RegistroUsuario /> }
+    
+]);
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\test\vite.config.js ---
+
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+    plugins: [react()],
+    test: {
+        environment: 'jsdom',
+        globals: true,
+        setupFiles: './src/test/setup.js',
+        css: true 
+    }
+})
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\eslint.config.js ---
+
+import js from '@eslint/js'
+import globals from 'globals'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import { defineConfig, globalIgnores } from 'eslint/config'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{js,jsx}'],
+    extends: [
+      js.configs.recommended,
+      reactHooks.configs.flat.recommended,
+      reactRefresh.configs.vite,
+    ],
+    languageOptions: {
+      globals: globals.browser,
+      parserOptions: { ecmaFeatures: { jsx: true } },
+    },
+  },
+])
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\index.html ---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mil sabores</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+--- ARCHIVO: C:\Users\alexg\OneDrive\Desktop\fullstack 2\1000_Sabores\vite.config.js ---
+
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react()],
+})

@@ -1,0 +1,47 @@
+.footer {
+  background-color: var(--color-superficie);
+  border-top: 2px solid var(--color-acento);
+  padding: 30px 0;
+  margin-top: 50px;
+}
+
+.titulo {
+  font-family: 'Pacifico', cursive;
+  font-size: 20px;
+  color: var(--color-marron-oscuro);
+  margin-bottom: 15px;
+}
+
+.redesSociales {
+  display: flex;
+  gap: 15px;
+}
+
+.redesSociales a {
+  color: var(--color-chocolate);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.redesSociales a:hover {
+  color: var(--color-acento-oscuro);
+}
+
+.botonesFooter {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-start;
+}
+
+.copyright {
+  text-align: center;
+  border-top: 1px solid var(--color-borde);
+  padding-top: 15px;
+  margin: 24px 0 0;
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  .botonesFooter {
+    justify-content: flex-end;
+  }
+}

@@ -51,7 +51,7 @@ function Navbar() {
                 <NavLink className={link} to="/carrito">Carrito</NavLink>
               </li>
 
-              {usuario?.rol === "ROLE_ADMIN" && (
+              {usuario && usuario.rol === "ROLE_ADMIN" && (
                 <li className="nav-item">
                   <NavLink className={link} to="/home-admin">
                     Panel Admin

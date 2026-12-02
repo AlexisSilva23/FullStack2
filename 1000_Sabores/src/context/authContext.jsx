@@ -4,7 +4,6 @@ import { login as apiLogin, registro as apiRegistro } from "../api/authApi";
 const AuthContext = createContext();
 export const useAuth = () => useContext(AuthContext);
 
-// Función auxiliar para decodificar el token JWT
 const decodificarToken = (token) => {
   try {
     const base64Url = token.split('.')[1];
@@ -19,7 +18,6 @@ const decodificarToken = (token) => {
 };
 
 export function AuthProvider({ children }) {
-  // Inicializamos el estado leyendo de localStorage (Persistencia)
   const [usuario, setUsuario] = useState(() => {
     const userGuardado = localStorage.getItem("usuario");
     return userGuardado ? JSON.parse(userGuardado) : null;
@@ -27,7 +25,6 @@ export function AuthProvider({ children }) {
   
   const [token, setToken] = useState(() => localStorage.getItem("token") || null);
 
-  // Efecto para mantener sincronizado el localStorage con el estado
   useEffect(() => {
     if (token && usuario) {
       localStorage.setItem("token", token);
@@ -38,24 +35,22 @@ export function AuthProvider({ children }) {
     }
   }, [token, usuario]);
 
-  // Función de Login conectada al backend
   const login = async (correo, contrasena) => {
     try {
-      // Llamamos al microservicio de usuarios
       const response = await apiLogin(correo, contrasena);
-      
-      // response contiene: { token, tipo, expiraEn }
       const nuevoToken = response.token;
       setToken(nuevoToken);
 
-      // Decodificamos el token para obtener el rol y el correo (subject)
       const payload = decodificarToken(nuevoToken);
       
-      // Creamos un objeto usuario básico con lo que nos dio el token
+      // ESTO ES LO QUE NOS DIRÁ QUÉ ROL TIENE EL USUARIO
+      console.log("PAYLOAD COMPLETO DEL TOKEN:", payload); 
+
+      // Aseguramos que el rol se guarde correctamente
       const nuevoUsuario = {
         correo: payload.sub,
-        rol: payload.rol,
-        nombre: correo.split('@')[0], // Como no tenemos el nombre real en el token, usamos la primera parte del correo
+        rol: payload.rol || "ROLE_CLIENTE", // Fallback por si acaso
+        nombre: correo.split('@')[0],
       };
       
       setUsuario(nuevoUsuario);
@@ -66,10 +61,8 @@ export function AuthProvider({ children }) {
     }
   };
 
-  // Función de Registro conectada al backend
   const registrar = async (datos) => {
     try {
-      // datos = { nombre, apellido, correo, contrasena, rut }
       await apiRegistro(datos);
       return { ok: true };
     } catch (error) {
@@ -77,7 +70,6 @@ export function AuthProvider({ children }) {
     }
   };
 
-  // Función para cerrar sesión
   const logout = () => {
     setUsuario(null);
     setToken(null);

@@ -1,5 +1,10 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { obtenerProductos } from "../api/productosApi";
+import { 
+  obtenerProductos, 
+  crearProducto as apiCrearProducto, 
+  actualizarProducto as apiActualizarProducto, 
+  eliminarProducto as apiEliminarProducto 
+} from "../api/productosApi";
 
 const ProductosContext = createContext();
 export const useProductos = () => useContext(ProductosContext);
@@ -14,13 +19,16 @@ export function ProductosProvider({ children }) {
     try {
       setCargando(true);
       const data = await obtenerProductos();
-      // Mapeamos los datos del backend para que coincidan con lo que espera tu frontend
+      
+      // Mapeamos los datos del backend
       const productosMapeados = data.map(p => ({
-    ...p,
-    codigo: p.idProducto,
-    imagen: `/img/TC001.png`, 
-    categoria: "General" // <--- Agregamos esto para que no falle
-}));
+        ...p,
+        codigo: p.idProducto, // Mapeamos el ID numérico a 'codigo'
+        imagen: `/img/TC001.png`, // Imagen por defecto
+        categoria: "General", // Categoría por defecto
+        limite: Math.max(p.stock, 20) // Para la barra de progreso del admin
+      }));
+      
       setProductos(productosMapeados);
       setError(null);
     } catch (err) {
@@ -36,21 +44,41 @@ export function ProductosProvider({ children }) {
     cargarProductos();
   }, []);
 
-  // Estas funciones ahora deberían llamar a tu API, pero las dejamos 
-  // preparadas por si el admin las necesita en el Panel.
+  // CREAR PRODUCTO (Llama a la API real)
   const crearProducto = async (producto) => {
-    // Aquí iría la llamada a la API para crear
-    return { ok: false, error: "Función no implementada en backend aún" };
+    try {
+      await apiCrearProducto(producto);
+      await cargarProductos(); // Recargar la lista
+      return { ok: true };
+    } catch (error) {
+      return { ok: false, error: error.message };
+    }
   };
 
-  const editarProducto = (codigo, cambios) => {
-    setProductos((prev) => prev.map((p) => (p.codigo === codigo ? { ...p, ...cambios } : p)));
+  // EDITAR PRODUCTO (Llama a la API real)
+  const editarProducto = async (idProducto, cambios) => {
+    try {
+      // El backend espera el objeto completo con el ID
+      await apiActualizarProducto({ ...cambios, idProducto });
+      await cargarProductos(); // Recargar la lista
+      return { ok: true };
+    } catch (error) {
+      return { ok: false, error: error.message };
+    }
   };
 
-  const eliminarProducto = (codigo) => {
-    setProductos((prev) => prev.filter((p) => p.codigo !== codigo));
+  // ELIMINAR PRODUCTO (Llama a la API real)
+  const eliminarProducto = async (idProducto) => {
+    try {
+      await apiEliminarProducto(idProducto);
+      await cargarProductos(); // Recargar la lista
+      return { ok: true };
+    } catch (error) {
+      return { ok: false, error: error.message };
+    }
   };
 
+  // Descontar stock (solo para la vista local, el backend lo maneja con Pedidos)
   const descontarStock = (lineas) => {
     setProductos((prev) =>
       prev.map((p) => {
@@ -62,7 +90,16 @@ export function ProductosProvider({ children }) {
 
   return (
     <ProductosContext.Provider
-      value={{ productos, crearProducto, editarProducto, eliminarProducto, descontarStock, cargando, error, cargarProductos }}
+      value={{ 
+        productos, 
+        crearProducto, 
+        editarProducto, 
+        eliminarProducto, 
+        descontarStock, 
+        cargando, 
+        error, 
+        cargarProductos 
+      }}
     >
       {children}
     </ProductosContext.Provider>
